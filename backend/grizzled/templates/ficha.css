@@ -1,0 +1,41 @@
+@page { size: A4; margin: 11mm 12mm; }
+* { box-sizing: border-box; }
+body { font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 10pt; line-height: 1.22; color: #1d1a16; margin: 0; }
+.pagina { page-break-after: always; break-after: page; }
+.pagina:last-child { page-break-after: auto; break-after: auto; }
+h1, h2, h3 { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; margin: 0; }
+.cab { border-bottom: 2.2pt solid #4a3b22; padding-bottom: 3mm; margin-bottom: 3mm; display: flex; justify-content: space-between; align-items: flex-end; }
+.cab h1 { font-size: 20pt; letter-spacing: .3pt; color: #2d2415; }
+.cab .sub { font-size: 10.5pt; color: #4a3b22; margin-top: 1mm; }
+.cab .xp { text-align: right; font-size: 10pt; }
+.cab .xp b { font-size: 13pt; }
+.caixa { border: 0.9pt solid #6b5a3a; border-radius: 1.6mm; padding: 1.6mm 2.4mm; background: #faf6ec; }
+h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: .8pt; color: #4a3b22; border-bottom: .6pt solid #b9a77f; margin-bottom: 1.4mm; padding-bottom: .4mm; }
+.linha { display: flex; gap: 2.4mm; margin-bottom: 2.4mm; }
+.atr { flex: 6 6 0; display: flex; gap: 1.6mm; }
+.atr .a { flex: 1; text-align: center; border: .9pt solid #6b5a3a; border-radius: 1.6mm; background: #faf6ec; padding: 1mm 0 1.2mm; }
+.atr .a .n { font-family: "Liberation Sans", Arial, sans-serif; font-size: 6.4pt; letter-spacing: -.1pt; text-transform: uppercase; color: #4a3b22; }
+.atr .a .v { font-size: 15pt; font-weight: bold; line-height: 1.1; }
+.atr .a .m { font-size: 9.5pt; color: #4a3b22; }
+.atr .a.aviso { border-color: #a6361f; }
+.lado { flex: 4 4 0; font-size: 9.2pt; }
+.lado div { display: flex; justify-content: space-between; border-bottom: .4pt dotted #b9a77f; padding: .2mm 0; }
+.combate { display: flex; gap: 1.6mm; margin-bottom: 2.4mm; }
+.combate .c { flex: 1; text-align: center; border: .9pt solid #6b5a3a; border-radius: 1.6mm; background: #faf6ec; padding: 1mm 0; }
+.combate .c .n { font-family: "Liberation Sans", Arial, sans-serif; font-size: 7pt; text-transform: uppercase; color: #4a3b22; }
+.combate .c .v { font-size: 14pt; font-weight: bold; line-height: 1.1; }
+.combate .c.sv .v { font-size: 12pt; }
+table.armas { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
+table.armas th { text-align: left; font-family: "Liberation Sans", Arial, sans-serif; font-size: 7.4pt; text-transform: uppercase; color: #4a3b22; border-bottom: .6pt solid #b9a77f; }
+table.armas td { padding: .5mm 0; border-bottom: .4pt dotted #b9a77f; }
+.cols { display: flex; gap: 3mm; margin: 2.4mm 0; }
+.cols > div { flex: 1; }
+ul { margin: 0; padding-left: 4mm; }
+li { margin-bottom: .5mm; }
+.vazio { color: #8a7c5e; font-style: italic; }
+.historia .sec { margin-bottom: 1.5mm; break-inside: avoid; }
+.historia .sec b { font-family: "Liberation Sans", Arial, sans-serif; font-size: 9.2pt; }
+.historia .sec .com { color: #4a3b22; font-style: italic; }
+.historia .sec p { margin: .3mm 0 0; }
+.historia .sec .resp { margin-left: 2.5mm; }
+.notas { margin-top: 2mm; }

@@ -1,0 +1,2960 @@
+{
+ "versao": 1,
+ "modificadores": [
+  {
+   "min": 1,
+   "max": 1,
+   "mod": -4
+  },
+  {
+   "min": 2,
+   "max": 3,
+   "mod": -3
+  },
+  {
+   "min": 4,
+   "max": 5,
+   "mod": -2
+  },
+  {
+   "min": 6,
+   "max": 8,
+   "mod": -1
+  },
+  {
+   "min": 9,
+   "max": 12,
+   "mod": 0
+  },
+  {
+   "min": 13,
+   "max": 15,
+   "mod": 1
+  },
+  {
+   "min": 16,
+   "max": 17,
+   "mod": 2
+  },
+  {
+   "min": 18,
+   "max": null,
+   "mod": 3
+  }
+ ],
+ "atributo_base": 5,
+ "atributo_aviso_acima": 19,
+ "atributos": [
+  {
+   "id": "FOR",
+   "nome": "Força"
+  },
+  {
+   "id": "DES",
+   "nome": "Destreza"
+  },
+  {
+   "id": "CON",
+   "nome": "Constituição"
+  },
+  {
+   "id": "INT",
+   "nome": "Inteligência"
+  },
+  {
+   "id": "SAB",
+   "nome": "Sabedoria"
+  },
+  {
+   "id": "CAR",
+   "nome": "Carisma"
+  }
+ ],
+ "fichas": [
+  {
+   "id": "juventude",
+   "nome": "Sua Juventude",
+   "dado": "d8",
+   "compartilhada_com": null,
+   "exclusiva": false,
+   "pergunta_mestre": null,
+   "subtitulo": "Onde você passou sua infância?",
+   "ordem": 1,
+   "linhas": [
+    {
+     "roll": 1,
+     "title": "No Campo",
+     "text": "Você cresceu em uma aldeia de fazendeiros, trabalhando dia após dia, até que...",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 4
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "skill",
+           "value": "Fazendeiro"
+          },
+          {
+           "type": "skill",
+           "value": "Lidar Com Animais"
+          }
+         ],
+         "label": "Escolha uma perícia"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 2,
+     "title": "Nas Ruas",
+     "text": "Você cresceu com uma galera barra pesada de uma metrópole, enganando e fugindo, até que...",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "DES",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 4
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "skill",
+           "value": "Negociar"
+          },
+          {
+           "type": "skill",
+           "value": "Prontidão"
+          }
+         ],
+         "label": "Escolha uma perícia"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 3,
+     "title": "Na Corte",
+     "text": "Você nasceu no berço de uma casa nobre, com mais orgulho do que poder, até que...",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 4
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "skill",
+           "value": "Brasão de Família"
+          },
+          {
+           "type": "skill",
+           "value": "Etiqueta"
+          }
+         ],
+         "label": "Escolha uma perícia"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 4,
+     "title": "Sozinho",
+     "text": "Você era um órfão. As coisas eram mais difíceis para você, até que...",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 4
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "skill",
+           "value": "Furtividade"
+          },
+          {
+           "type": "skill",
+           "value": "Mendigar"
+          }
+         ],
+         "label": "Escolha uma perícia"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 5,
+     "title": "Na Oficina",
+     "text": "Você é um aprendiz. Você foi criado por um mestre que lhe ensinou a arte dele, até que...",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 4
+        },
+        {
+         "type": "free_text",
+         "label": "Qualquer perícia de artesão ou de comerciante",
+         "as": "skill"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 6,
+     "title": "Na Natureza",
+     "text": "Você foi criado por lobos e nunca conheceu o jeito dos humanos, até que...",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 4
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "skill",
+           "value": "Sobrevivência"
+          },
+          {
+           "type": "skill",
+           "value": "Caça"
+          }
+         ],
+         "label": "Escolha uma perícia"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 7,
+     "title": "Treinando Para a Batalha",
+     "text": "Você foi criado para se tornar o herdeiro de uma casa nobre, até que...",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 4
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "skill",
+           "value": "Comandar"
+          },
+          {
+           "type": "skill",
+           "value": "Tática"
+          }
+         ],
+         "label": "Escolha uma perícia"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 8,
+     "title": "Na Estrada",
+     "text": "Você foi criado por viajantes, passando de cidade em cidade, até que...",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 4
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "skill",
+           "value": "Sobrevivência"
+          },
+          {
+           "type": "skill",
+           "value": "Performance"
+          }
+         ],
+         "label": "Escolha uma perícia"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    }
+   ],
+   "apenas_magos": false
+  },
+  {
+   "id": "primeira_aventura",
+   "nome": "Sua Primeira Aventura",
+   "dado": "d8",
+   "compartilhada_com": "esquerda",
+   "exclusiva": false,
+   "pergunta_mestre": "Qual cicatriz você ainda tem desta aventura?",
+   "subtitulo": "Como você se tornou um aventureiro?",
+   "ordem": 2,
+   "linhas": [
+    {
+     "roll": 1,
+     "title": "Lar Destruído Pela Guerra",
+     "text": "Você lutou contra invasores ao lado de bravos homens e mulheres da aldeia local, mas em vão. Os poucos sobreviventes foram derrotados e largados à própria sorte. Você lutou até o fim e nunca esqueceu da raiva e da tristeza daqueles tempos, nem da ajuda oferecida pelo jogador à sua esquerda.",
+     "variants": [
+      {
+       "id": "guerreiro",
+       "rotulo": "Guerreiro",
+       "effects": [
+        {
+         "type": "class",
+         "value": "guerreiro"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": 6
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 6
+        },
+        {
+         "type": "tactic",
+         "value": "Lutador Defensivo"
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Arma de especialização",
+         "min": 1,
+         "max": 1,
+         "filtro": "todas",
+         "especializacao": true
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "CON",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "roll": 2,
+     "title": "Recrutado Para o Exército do Lorde",
+     "text": "Um dia depois de atingir a maioridade, você foi arrastado para a milícia do campo. Em meio ao sangue e à lama, você trilhou o seu caminho no exército do seu lorde. Você aprendeu a manter-se em guarda, calado e firme nas batalhas. O jogador à sua esquerda viajou com a tropa por um tempo e fez amizade com alguns soldados.",
+     "variants": [
+      {
+       "id": "guerreiro",
+       "rotulo": "Guerreiro",
+       "effects": [
+        {
+         "type": "class",
+         "value": "guerreiro"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 2
+        },
+        {
+         "type": "tactic",
+         "value": "Resiliência"
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Arma de especialização",
+         "min": 1,
+         "max": 1,
+         "filtro": "todas",
+         "especializacao": true
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "CAR",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "roll": 3,
+     "title": "Empunhei a Espada no Túmulo do Rei Morto",
+     "text": "Quando o rei sepultado rastejou de volta do mundo dos mortos, você foi um dos poucos a erguer a espada contra ele. Você lutou até o fim e mandou o rei de volta para o sarcófago dele. O jogador à sua esquerda ficou ao seu lado, carregando a chama na escuridão.",
+     "variants": [
+      {
+       "id": "ladino",
+       "rotulo": "Ladino",
+       "effects": [
+        {
+         "type": "class",
+         "value": "ladino"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "DES",
+         "value": 6
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 6
+        },
+        {
+         "type": "skill",
+         "value": "Conhecimento dos Mortos-Vivos"
+        },
+        {
+         "type": "skill",
+         "value": "Ladrão de Tumbas"
+        },
+        {
+         "type": "item",
+         "value": "Ferramentas de ladrão"
+        }
+       ]
+      },
+      {
+       "id": "guerreiro",
+       "rotulo": "Guerreiro",
+       "effects": [
+        {
+         "type": "class",
+         "value": "guerreiro"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 6
+        },
+        {
+         "type": "tactic",
+         "value": "Grande Golpe"
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Arma de especialização",
+         "min": 1,
+         "max": 1,
+         "filtro": "todas",
+         "especializacao": true
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "SAB",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "roll": 4,
+     "title": "Aprovado na Academia",
+     "text": "De algum modo, você acabou estudando em uma espécie de academia militar para os filhos da pequena nobreza. As crianças encontravam seus espaços nas salas de estudo ou nos campos de treino. O jogador à sua esquerda foi seu desafiante favorito quando você era um estudante. Sua rivalidade amigável fez vocês se superarem cada vez mais.",
+     "variants": [
+      {
+       "id": "ladino",
+       "rotulo": "Ladino",
+       "effects": [
+        {
+         "type": "class",
+         "value": "ladino"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "DES",
+         "value": 6
+        },
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 6
+        },
+        {
+         "type": "skill",
+         "value": "Enigmas"
+        },
+        {
+         "type": "skill",
+         "value": "Atletismo"
+        },
+        {
+         "type": "item",
+         "value": "Ferramentas de ladrão"
+        }
+       ]
+      },
+      {
+       "id": "guerreiro",
+       "rotulo": "Guerreiro",
+       "effects": [
+        {
+         "type": "class",
+         "value": "guerreiro"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "DES",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 4
+        },
+        {
+         "type": "tactic",
+         "value": "Ligeiro"
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Arma de especialização",
+         "min": 1,
+         "max": 1,
+         "filtro": "todas",
+         "especializacao": true
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "FOR",
+       "value": 2
+      },
+      {
+       "type": "attr",
+       "attr": "DES",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "roll": 5,
+     "title": "Um Crime Quase Perfeito",
+     "text": "Um plano ousado que... funcionou... em partes. Você e mais alguns compadres mudaram um tesouro, surpreendentemente valioso, de uma sala de segurança para outra. Roubar o dinheiro foi mais divertido do que gastá-lo. O jogador à sua esquerda teve um papel fundamental no plano.",
+     "variants": [
+      {
+       "id": "ladino",
+       "rotulo": "Ladino",
+       "effects": [
+        {
+         "type": "class",
+         "value": "ladino"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "DES",
+         "value": 6
+        },
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 6
+        },
+        {
+         "type": "skill",
+         "value": "Atletismo"
+        },
+        {
+         "type": "skill",
+         "value": "Furtividade"
+        },
+        {
+         "type": "item",
+         "value": "Ferramentas de ladrão"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "DES",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "roll": 6,
+     "title": "Universidade do Incognoscível",
+     "text": "Por um tempo, você tinha certeza que a torre de mármore da Universidade seria para sempre o seu lar. O jogador à sua esquerda pode ter sido um estudante, ou talvez um amigo na cidade. De qualquer modo, ele aprendeu muito com suas conversas e debates.",
+     "variants": [
+      {
+       "id": "mago",
+       "rotulo": "Mago",
+       "effects": [
+        {
+         "type": "class",
+         "value": "mago"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 8
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 4
+        }
+       ]
+      },
+      {
+       "id": "ladino",
+       "rotulo": "Ladino",
+       "effects": [
+        {
+         "type": "class",
+         "value": "ladino"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 12
+        },
+        {
+         "type": "skill",
+         "value": "Mentir"
+        },
+        {
+         "type": "skill",
+         "value": "Prestidigitação"
+        },
+        {
+         "type": "item",
+         "value": "Ferramentas de ladrão"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "INT",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "roll": 7,
+     "title": "Tutela Pastoril",
+     "text": "Um velho mago cuidou de você e lhe ensinou um estilo pouco comum de magia, não fundamentado na estranha gramática das runas, mas nos humores da terra. Você aprendeu muitos nomes há muito esquecidos, e ainda guarda um segredo especial da natureza. O jogador à sua esquerda lhe ajudou com as tarefas incumbidas a você por seu mestre.",
+     "variants": [
+      {
+       "id": "mago",
+       "rotulo": "Mago",
+       "effects": [
+        {
+         "type": "class",
+         "value": "mago"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 8
+        },
+        {
+         "type": "free_text",
+         "label": "O verdadeiro nome de um espírito da natureza de sua escolha",
+         "as": "note"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "SAB",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "roll": 8,
+     "title": "As Fadas Irritadas",
+     "text": "Alguém da sua aldeia irritou um senhor das fadas, que fez com que a própria terra se voltasse contra vocês. Algumas almas corajosas remediaram a situação ao cumprirem uma missão nas terras além da muralha do sono. O jogador à sua esquerda foi um de seus companheiros nessa expedição.",
+     "variants": [
+      {
+       "id": "ladino",
+       "rotulo": "Ladino",
+       "effects": [
+        {
+         "type": "class",
+         "value": "ladino"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "DES",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 4
+        },
+        {
+         "type": "skill",
+         "value": "Conhecimento das Fadas"
+        },
+        {
+         "type": "skill",
+         "value": "Sobrevivência"
+        },
+        {
+         "type": "item",
+         "value": "Ferramentas de ladrão"
+        }
+       ]
+      },
+      {
+       "id": "mago",
+       "rotulo": "Mago",
+       "effects": [
+        {
+         "type": "class",
+         "value": "mago"
+        },
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 4
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 4
+        },
+        {
+         "type": "skill",
+         "value": "Conhecimento das Fadas"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "CAR",
+       "value": 4
+      }
+     ]
+    }
+   ],
+   "apenas_magos": false
+  },
+  {
+   "id": "doce_recompensa",
+   "nome": "Doce Recompensa",
+   "dado": "d6",
+   "compartilhada_com": null,
+   "exclusiva": false,
+   "pergunta_mestre": null,
+   "subtitulo": "O que você ganhou com tudo isso?",
+   "ordem": 3,
+   "linhas": [
+    {
+     "roll": 1,
+     "title": "Renome em Batalha",
+     "text": "Você ganhou a reputação de atacar primeiro e perguntar depois, e aprendeu algumas boas lições, mesmo que isso tenha lhe rendido algumas rachaduras no crânio.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": -1
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": -1
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 2,
+     "title": "Rápidos Aliados",
+     "text": "Depois de sua aventura, você fez aliados leais com quem você sempre poderá contar. Eles são civis, não grandes guerreiros, mas se você os chamar, eles se juntarão a você na batalha, tratarão seus machucados ou lhe ajudarão a gastar seu ouro.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 2
+        },
+        {
+         "type": "allies",
+         "nome": "Rápidos Aliados",
+         "count": 3,
+         "stats": "Dado de Vida: 2d6 (7 PV) · CA 14 · Ataque: +1 para acertar, 1d8 de dano (espada longa)"
+        },
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": -1
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 3,
+     "title": "O Juramento do Rei",
+     "text": "O rei local se interessou por sua aventura e, para parecer ainda mais grandioso, decidiu recompensá-lo generosamente bem. De tempos em tempos, ele ainda lhe convoca à corte para um banquete, quando tem uma missão para você.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": -1
+        },
+        {
+         "type": "item",
+         "value": "Um baú escondido contendo 500 moedas de prata Jônicas"
+        },
+        {
+         "type": "note",
+         "value": "A atenção ocasional dos seus superiores"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 4,
+     "title": "Cicatrizes Permanentes e Má Fama",
+     "text": "Sua aventura não terminou nem com grande aprovação popular nem com uma recompensa vinda do rei. Você foi gravemente ferido e banido de sua terra graças aos seus esforços.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "skill",
+         "value": "Sobrevivência"
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": -1
+        },
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": -1
+        },
+        {
+         "type": "free_text",
+         "label": "Lugar de onde você foi banido (à sua escolha)",
+         "as": "note"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 5,
+     "title": "A Confiança de Um Grupo Leal",
+     "text": "Você criou uma reputação por sua honestidade e honradez, e foi recompensado com a confiança de oito guerreiros leais que o seguiriam até os portões do próprio inferno.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "allies",
+         "nome": "Seu Grupo Leal",
+         "count": 8,
+         "stats": "Dado de Vida: 2d6 (7 PV) · CA 14 · Ataque: +1 para acertar, 1d8 de dano (espada longa)"
+        },
+        {
+         "type": "note",
+         "value": "Código de conduta estrito: perde 1/2 XP por sessão se mentir, trapacear ou roubar"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 6,
+     "title": "Conhecimento Proibido",
+     "text": "O grande tesouro que você roubou era um livro encadernado em pedra cinza-escura, com páginas feitas de couro com textura perturbadora. Em suas páginas, estão escritas verdades esquecidas e palavras de poder que você tomou para si.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 2
+        },
+        {
+         "type": "item",
+         "value": "Um livro de conhecimentos antigos",
+         "magic": true
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "note",
+           "value": "Sabe o nome de qualquer demônio que encontrar"
+          },
+          {
+           "type": "note",
+           "value": "Conhece um ritual de convocação que pode ser feito por alguém que não seja um mago"
+          },
+          {
+           "type": "note",
+           "value": "Possui um guia para o submundo"
+          }
+         ],
+         "label": "Escolha 1 entre"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    }
+   ],
+   "apenas_magos": false
+  },
+  {
+   "id": "escapamos",
+   "nome": "Escapamos por Pouco",
+   "dado": "d6",
+   "compartilhada_com": "direita",
+   "exclusiva": false,
+   "pergunta_mestre": "O que você aprendeu a temer?",
+   "subtitulo": "Aquela vez que deu tudo errado",
+   "ordem": 4,
+   "linhas": [
+    {
+     "roll": 1,
+     "title": "Tocado Pelo Caos",
+     "text": "Criaturas sombrias além da nossa compreensão romperam as fronteiras do nosso reino e, por um momento, seu grupo foi tudo o que ficou no caminho delas. Infelizmente, logo vocês foram cercados. O jogador à sua direita executou um resgate ousado, repelindo as garras dos demônios e entregando a você uma algibeira com pó de tijolo que você carrega até hoje.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 2
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "FOR",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "roll": 2,
+     "title": "Masmorras Escuras nas Profundezas",
+     "text": "Você se aventurou nas profundezas escuras sob a cidadela, derrotou bravamente cada monstro que as guardava, resolveu cuidadosamente cada enigma e cada armadilha preparada pelo falecido rei louco. Cada armadilha, menos uma. O jogador à sua direita conseguiu lhe salvar no último instante.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "DES",
+         "value": 2
+        },
+        {
+         "type": "item",
+         "value": "Uma lanterna encoberta que não leva óleo",
+         "magic": true
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "DES",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "roll": 3,
+     "title": "Intriga Na Corte",
+     "text": "Problemas com a corte podem ser perigosos quanto qualquer campo de batalha. Alguns nobres menores, porém muito gananciosos, armaram contra você. Isso teria lhe causado problemas catastróficos, não fosse uma intervenção muito oportuna. O jogador à sua direita depôs a seu favor perante o rei.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 2
+        },
+        {
+         "type": "note",
+         "value": "Um lugar à mesa do rei"
+        },
+        {
+         "type": "note",
+         "value": "Alguns inimigos de menor relevância"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "CAR",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "roll": 4,
+     "title": "O Golpe Que Deu Errado",
+     "text": "Uma torre um pouco alta demais, uma corda velha, um guarda determinado e uma escada quebradiça... O jogador à sua direita segurou as pontas tempo o bastante para vocês fugirem.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "xp",
+         "value": 8000
+        },
+        {
+         "type": "attr",
+         "attr": "DES",
+         "value": -1
+        },
+        {
+         "type": "note",
+         "value": "Um joelho com artrite (-1 DES)"
+        },
+        {
+         "type": "note",
+         "value": "Um ódio por escadas"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "CON",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "roll": 5,
+     "title": "Preso Em Flagrante",
+     "text": "Homens cruéis a serviço do rei lhe capturaram, aprisionaram e interrogaram por horas pelos seus crimes, reais ou imaginários. Você passou anos acorrentado, sob vigilância, fazendo serviço forçado. Até que chegou ajuda. O jogador à sua direita participou do seu resgate, seja de propósito ou acidentalmente, durante uma aventura.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 2
+        },
+        {
+         "type": "item",
+         "value": "Uma adaga disfarçada +2",
+         "magic": true
+        },
+        {
+         "type": "note",
+         "value": "Cicatrizes intimidadoras"
+        },
+        {
+         "type": "note",
+         "value": "Desconfiança em autoridades"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "INT",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "roll": 6,
+     "title": "Se Intrometeu Demais Em Assuntos dos Feiticeiros",
+     "text": "Você irritou um feiticeiro e, talvez por isso, tenha virado um animal ou uma estátua por alguns anos. O jogador à sua direita quebrou o feitiço e lhe transformou de volta à sua forma original.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": -1
+        },
+        {
+         "type": "save_bonus",
+         "value": 1
+        },
+        {
+         "type": "note",
+         "value": "Vegetarianismo"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "SAB",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "apenas_magos": false
+  },
+  {
+   "id": "recompensa_amarga",
+   "nome": "Recompensa Amarga",
+   "dado": "d8",
+   "compartilhada_com": null,
+   "exclusiva": false,
+   "pergunta_mestre": null,
+   "subtitulo": "O que lhe fez seguir em frente quando estava ferido?",
+   "ordem": 5,
+   "linhas": [
+    {
+     "roll": 1,
+     "title": "Uma Maldição Amarga",
+     "text": "Você ainda sente aquele pedaço que falta, o pedaço da sua sombra que o espírito sombrio carregou para o fogo. Você aprendeu muito com isso, mas parte de você se foi.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 2
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "skill_mod",
+           "value": -2,
+           "skill": "Etiqueta"
+          },
+          {
+           "type": "skill_mod",
+           "value": -2,
+           "skill": "Escalada"
+          },
+          {
+           "type": "skill_mod",
+           "value": -2,
+           "skill": "Caça"
+          },
+          {
+           "type": "skill_mod",
+           "value": -2,
+           "skill": "Mentir"
+          },
+          {
+           "type": "skill_mod",
+           "value": -2,
+           "skill": "Comandar"
+          }
+         ],
+         "label": "-2 em uma perícia à sua escolha"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 2,
+     "title": "Tesouro Mágico",
+     "text": "Do crepúsculo da sua derrota, você obteve um item poderoso. Você o carrega até hoje. Muitas pessoas pagaram preços maiores por tesouros menos valiosos.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "choose_weapon",
+           "label": "Arma +2",
+           "min": 1,
+           "max": 1,
+           "filtro": "todas",
+           "bonus": 2
+          },
+          {
+           "type": "item",
+           "value": "Armadura +1",
+           "magic": true,
+           "ca": 1
+          },
+          {
+           "type": "free_text",
+           "label": "Perícia do anel +2",
+           "as": "skill_mod",
+           "value": 2,
+           "label_item": "Anel +2 para uma única perícia"
+          },
+          {
+           "type": "item",
+           "value": "Cálice que anula venenos",
+           "magic": true
+          },
+          {
+           "type": "group",
+           "label": "Escudo brilhante (+2 CA, +3 salvamento)",
+           "effects": [
+            {
+             "type": "item",
+             "value": "Escudo brilhante",
+             "magic": true,
+             "ca": 2
+            },
+            {
+             "type": "save_bonus",
+             "value": 3
+            }
+           ]
+          }
+         ],
+         "label": "Escolha um item mágico"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 3,
+     "title": "Conhecimento Oculto",
+     "text": "Você carrega um conhecimento conquistado a duras penas.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "group",
+           "label": "Tomo de magias (1 feitiço e 1 ritual de qualquer lista)",
+           "effects": [
+            {
+             "type": "item",
+             "value": "Tomo de magias",
+             "magic": true
+            },
+            {
+             "type": "free_text",
+             "label": "Feitiço e ritual do tomo",
+             "as": "note"
+            }
+           ]
+          },
+          {
+           "type": "free_text",
+           "label": "Qualquer perícia",
+           "as": "skill"
+          },
+          {
+           "type": "note",
+           "value": "Uma rerrolagem livre"
+          }
+         ],
+         "label": "Escolha um entre"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 4,
+     "title": "Fortuna e Exílio",
+     "text": "Você chegou ao topo, mas fez muitos inimigos pelo caminho. Você tem muito dinheiro ao seu dispor e muita gente querendo o seu fim.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "permission",
+         "value": "repeat_equipment"
+        },
+        {
+         "type": "note",
+         "value": "Grande fortuna e uma chance para gastá-la (escolha qualquer item da lista de equipamentos uma segunda vez)"
+        },
+        {
+         "type": "note",
+         "value": "Uma recompensa pela sua cabeça (caçadores de recompensas podem aparecer a qualquer momento)"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 5,
+     "title": "Perda de Títulos",
+     "text": "Sua queda não foi tão brusca quanto sua ascensão, mas foi tão definitiva quanto. O rei, que já lhe prometeu terras, hoje busca motivos para se livrar de você.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 2
+        },
+        {
+         "type": "skill",
+         "value": "Etiqueta"
+        },
+        {
+         "type": "note",
+         "value": "A ira do rei (caçadores de recompensas podem aparecer a qualquer momento)"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 6,
+     "title": "Amor Verdadeiro",
+     "text": "Ao longo do caminho, você conheceu a pessoa que o completa, seu amor verdadeiro. Seu amor verdadeiro irá lhe acompanhar em qualquer aventura que você quiser.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "allies",
+         "nome": "Seu Amor Verdadeiro",
+         "count": 1,
+         "stats": "Dado de Vida: 2d6 (7 PV) · CA 12 · Ataque: +1 para acertar, 1d4 de dano (adaga)"
+        },
+        {
+         "type": "luck",
+         "value": 3,
+         "condition": "quando vocês estiverem juntos"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 7,
+     "title": "Espada Com Alma",
+     "text": "Você empunha uma arma antiga, poderosa, e teimosa. Vocês formam uma dupla devastadora, tão conectados que os desejos dela e os seus se tornaram um só.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "choose_weapon",
+         "label": "Arma mágica +4 com perspectiva própria",
+         "min": 1,
+         "max": 1,
+         "filtro": "todas",
+         "bonus": 4
+        },
+        {
+         "type": "choose",
+         "count": 2,
+         "options": [
+          {
+           "type": "note",
+           "value": "Imprudência em batalha"
+          },
+          {
+           "type": "note",
+           "value": "Ódio por feiticeiros"
+          },
+          {
+           "type": "note",
+           "value": "Cobiça por ouro"
+          },
+          {
+           "type": "note",
+           "value": "Atração por dragões"
+          },
+          {
+           "type": "note",
+           "value": "Medo da luz do sol"
+          }
+         ],
+         "label": "Escolha 2 entre"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 8,
+     "title": "Uma Dura Lição - Nunca Quebre O Mesmo Quadril",
+     "text": "Todo mundo conhece a história daquela vez, na pirâmide invertida, que você não verificou se havia armadilhas e agora seu quadril dói sempre que está prestes a chover.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "xp",
+         "value": 6000
+        },
+        {
+         "type": "attr",
+         "attr": "SAB",
+         "value": 2
+        },
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": -1
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    }
+   ],
+   "apenas_magos": false
+  },
+  {
+   "id": "rivalidade",
+   "nome": "Rivalidade Amigável",
+   "dado": "d6",
+   "compartilhada_com": "qualquer_outro",
+   "exclusiva": false,
+   "pergunta_mestre": "O que você planeja fazer para se exibir?",
+   "subtitulo": "Por que você está se exibindo pra ele?",
+   "ordem": 6,
+   "linhas": [
+    {
+     "roll": 1,
+     "title": "Em um telhado, há 20 anos",
+     "text": "Toda vez que ele conta essa história, ele \"esquece\" de mencionar que você o salvou de cair durante o duelo decisivo. Você irá mostrar ao mundo quem é gracioso de fato.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "DES",
+         "value": 2
+        },
+        {
+         "type": "item",
+         "value": "Uma poção de +5 de Destreza que você esconde dos outros",
+         "magic": true
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "DES",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "roll": 2,
+     "title": "Levando os créditos pela morte do necromante",
+     "text": "Não há dúvidas de que ele cortou a cabeça do maldito mago. Mas você facilitou muito ao destruir o amuleto que continha seu poder.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "INT",
+         "value": 2
+        },
+        {
+         "type": "note",
+         "value": "Uma chance em seis de detectar itens mágicos passivamente"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "INT",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "roll": 3,
+     "title": "Ele é o aventureiro favorito de seu sobrinho",
+     "text": "Você definitivamente não liga para o que as crianças pensam de você. Mas você gastou 1.000 moedas de ouro para reservar o Coliseu inteiro para a festa de aniversário do seu sobrinho e, uma semana depois, ele fala que o aventureiro preferido dele é o seu rival.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "FOR",
+         "value": 2
+        },
+        {
+         "type": "note",
+         "value": "A esperança de que seu rival fale bem de você para o seu sobrinho"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "FOR",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "roll": 4,
+     "title": "Aposta de bêbado",
+     "text": "Você apostou que salvaria o grupo nessa aventura utilizando sua habilidade mais fraca. Ganhe 100 moedas de ouro se você conseguir, mas perca 1.000 XP se você falhar espetacularmente quando todos estiverem contando com você.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 2
+        },
+        {
+         "type": "note",
+         "value": "Uma meta ambiciosa e confiança injustificada"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "SAB",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "roll": 5,
+     "title": "Rivalidade Mortal",
+     "text": "Há alguns anos, vocês tiveram a chance de reviver essa competição, mas desde que eram crianças, vocês disputam para ver quem consegue derrotar, sozinho, o inimigo mais perigoso.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "CON",
+         "value": 2
+        },
+        {
+         "type": "note",
+         "value": "Especial: uma vez durante a aventura, você pode apoiar todo o seu peso no seu quadril ruim, tomando 2d4 de dano; em troca, ganha +4 para acertar e +4 de dano em um único ataque"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "CON",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "roll": 6,
+     "title": "Ladrão de Capangas",
+     "text": "Seu amigo acidentalmente contratou alguém que você estava entrevistando para um trabalho e começou um leilão por seus serviços. Quem trouxer mais tesouros de volta da aventura, poderá escolher um novo ajudante à sua escolha.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "attr",
+         "attr": "CAR",
+         "value": 2
+        },
+        {
+         "type": "note",
+         "value": "Um leilão animado"
+        }
+       ]
+      }
+     ],
+     "cross_effects": [
+      {
+       "type": "attr",
+       "attr": "CAR",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "apenas_magos": false
+  },
+  {
+   "id": "equipamento",
+   "nome": "Equipamento",
+   "dado": "nenhum",
+   "compartilhada_com": null,
+   "exclusiva": true,
+   "pergunta_mestre": null,
+   "subtitulo": "Você está preparado para a batalha?",
+   "ordem": 7,
+   "linhas": [
+    {
+     "roll": 1,
+     "title": "Armado Até Os Dentes",
+     "text": "Armadura: armadura completa ou mais leve, pode incluir escudo. Armas: quaisquer armas.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "equipment_package",
+         "nome": "Armado Até Os Dentes",
+         "gear": [
+          "Roupas simples",
+          "Mochila com: colchonete, ração para 4 dias, 1 tocha e uma pederneira"
+         ]
+        },
+        {
+         "type": "choose_armor",
+         "limite": "completa",
+         "escudo": true
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Armas (quaisquer)",
+         "min": 1,
+         "max": 4,
+         "filtro": "todas",
+         "bonus": 0
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 2,
+     "title": "Explorador de Masmorras",
+     "text": "Armadura: camisão de malha ou mais leve, pode incluir escudo. Armas: uma adaga e uma arma à sua escolha.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "equipment_package",
+         "nome": "Explorador de Masmorras",
+         "gear": [
+          "Roupas duráveis",
+          "Mochila com: colchonete, ração para 4 dias, uma lanterna, fósforos e óleo suficiente para 12 horas, 6 metros de corda e um arpéu",
+          "Cajado de exploração",
+          "Uma poção de cura (2d4)",
+          "Um saco de couro"
+         ]
+        },
+        {
+         "type": "choose_armor",
+         "limite": "camisao_malha",
+         "escudo": true
+        },
+        {
+         "type": "weapon",
+         "arma": "adaga",
+         "bonus": 0
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Uma arma à sua escolha",
+         "min": 1,
+         "max": 1,
+         "filtro": "todas",
+         "bonus": 0
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 3,
+     "title": "Patrulheiro",
+     "text": "Armadura: armadura de couro ou mais leve. Armas: uma adaga, uma arma à distância e uma arma corpo a corpo.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "equipment_package",
+         "nome": "Patrulheiro",
+         "gear": [
+          "Roupas impermeáveis",
+          "Mochila com: colchonete, ração para 4 semanas, 3 tochas, 6 metros de corda, uma tenda pequena, uma pederneira, 1d4 paliativos, e fio para armações, pesca e armadilhas"
+         ]
+        },
+        {
+         "type": "choose_armor",
+         "limite": "couro",
+         "escudo": false
+        },
+        {
+         "type": "weapon",
+         "arma": "adaga",
+         "bonus": 0
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Uma arma à distância",
+         "min": 1,
+         "max": 1,
+         "filtro": "distancia",
+         "bonus": 0
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Uma arma corpo a corpo",
+         "min": 1,
+         "max": 1,
+         "filtro": "corpo",
+         "bonus": 0
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 4,
+     "title": "Acadêmico",
+     "text": "Armadura: armadura de couro ou mais leve. Armas: uma adaga e mais uma arma.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "equipment_package",
+         "nome": "Acadêmico",
+         "gear": [
+          "Roupas urbanas",
+          "Mochila com: colchonete, ração para 4 dias, 10 velas, fósforos, caneta, tinta e papel, uma poção de cura, uma poção de força e 1d4 paliativos"
+         ]
+        },
+        {
+         "type": "choose_armor",
+         "limite": "couro",
+         "escudo": false
+        },
+        {
+         "type": "weapon",
+         "arma": "adaga",
+         "bonus": 0
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Mais uma arma",
+         "min": 1,
+         "max": 1,
+         "filtro": "todas",
+         "bonus": 0
+        },
+        {
+         "type": "choose",
+         "count": 1,
+         "options": [
+          {
+           "type": "item",
+           "value": "Um compasso magnético",
+           "magic": true
+          },
+          {
+           "type": "item",
+           "value": "Frasco de ácido (2d6)"
+          },
+          {
+           "type": "item",
+           "value": "Um mapa"
+          },
+          {
+           "type": "item",
+           "value": "Um companheiro animal"
+          },
+          {
+           "type": "item",
+           "value": "Um pergaminho com feitiços",
+           "magic": true
+          },
+          {
+           "type": "item",
+           "value": "Uma chave mágica",
+           "magic": true
+          }
+         ],
+         "label": "Um item misterioso: escolha um entre"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 5,
+     "title": "Líder",
+     "text": "Armadura: camisão de malha ou mais leve. Arma: uma adaga e uma arma à sua escolha.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "equipment_package",
+         "nome": "Líder",
+         "gear": [
+          "Roupas duráveis",
+          "Uma carroça puxada a cavalo com: um colchonete, ração para 4 dias, 6 tochas e uma pederneira"
+         ]
+        },
+        {
+         "type": "choose_armor",
+         "limite": "camisao_malha",
+         "escudo": false
+        },
+        {
+         "type": "weapon",
+         "arma": "adaga",
+         "bonus": 0
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Uma arma à sua escolha",
+         "min": 1,
+         "max": 1,
+         "filtro": "todas",
+         "bonus": 0
+        },
+        {
+         "type": "allies",
+         "nome": "Dois soldados leais",
+         "count": 2,
+         "stats": "Dados de Vida: 1d6 (4 PV) · CA 14 · Ataque: +0 para acertar, 1d8 de dano (espada longa)"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 6,
+     "title": "Portador de Arma Mágica",
+     "text": "Armadura: camisão de malha ou mais leve. Arma: uma adaga e uma arma +3 à sua escolha.",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "equipment_package",
+         "nome": "Portador de Arma Mágica",
+         "gear": [
+          "Roupas duráveis",
+          "Mochila com: colchonete, um odre de água pela metade, uma tocha e uma pederneira"
+         ]
+        },
+        {
+         "type": "choose_armor",
+         "limite": "camisao_malha",
+         "escudo": false
+        },
+        {
+         "type": "weapon",
+         "arma": "adaga",
+         "bonus": 0
+        },
+        {
+         "type": "choose_weapon",
+         "label": "Uma arma +3 à sua escolha",
+         "min": 1,
+         "max": 1,
+         "filtro": "todas",
+         "bonus": 3
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    }
+   ],
+   "apenas_magos": false
+  },
+  {
+   "id": "magos",
+   "nome": "Para Magos",
+   "dado": "nenhum",
+   "compartilhada_com": null,
+   "exclusiva": true,
+   "pergunta_mestre": null,
+   "subtitulo": "Que bruxaria é essa?",
+   "ordem": 8,
+   "linhas": [
+    {
+     "roll": 1,
+     "title": "Fogo e Luz",
+     "text": "Que bruxaria é essa?",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "spells",
+         "guia": "Fogo e Luz",
+         "cantrips": [
+          "Luz do Mago",
+          "Ilusão Glamourosa"
+         ],
+         "spells": [
+          "Mãos Flamejantes",
+          "Brilho Cegante",
+          "Encantar Chamas",
+          "Desbravar as Chamas"
+         ],
+         "rituals": [
+          "Armadura Arcana",
+          "Marca do Mago",
+          "Luz Contínua"
+         ]
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 2,
+     "title": "Batalha",
+     "text": "Que bruxaria é essa?",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "spells",
+         "guia": "Batalha",
+         "cantrips": [
+          "Abençoar",
+          "Luz do Mago"
+         ],
+         "spells": [
+          "Mísseis Mágicos",
+          "Escudo Místico",
+          "Passo Rápido",
+          "Golpe Certeiro"
+         ],
+         "rituals": [
+          "Armadura Arcana",
+          "Cajado do Poder",
+          "Coração do Boi"
+         ]
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 3,
+     "title": "Cura",
+     "text": "Que bruxaria é essa?",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "spells",
+         "guia": "Cura",
+         "cantrips": [
+          "Abençoar",
+          "Luz do Mago"
+         ],
+         "spells": [
+          "Tolerância Maior",
+          "Toque de Cura",
+          "Estabilizar",
+          "Véu do Sono"
+         ],
+         "rituals": [
+          "Bom Fruto",
+          "Benção do Banquete",
+          "Bebida Nepenteana"
+         ]
+        },
+        {
+         "type": "allies",
+         "nome": "Familiar",
+         "count": 1,
+         "stats": "Dado de Vida: 1d4 (3 PV) · CA 12 · Ataque: +1 para acertar, Distração (o oponente sofre -2 na próxima rolagem)"
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    },
+    {
+     "roll": 4,
+     "title": "Caos e Escuridão",
+     "text": "Que bruxaria é essa?",
+     "variants": [
+      {
+       "id": "unica",
+       "rotulo": null,
+       "effects": [
+        {
+         "type": "spells",
+         "guia": "Caos e Escuridão",
+         "cantrips": [
+          "Amaldiçoar",
+          "Segunda Visão"
+         ],
+         "spells": [
+          "Conjurar Escuridão",
+          "O Uivo",
+          "Reanimação",
+          "Presença Aterrorizante"
+         ],
+         "rituals": [
+          "Servo Invisível",
+          "Convocar",
+          "Animação Menor"
+         ]
+        }
+       ]
+      }
+     ],
+     "cross_effects": []
+    }
+   ],
+   "apenas_magos": true
+  }
+ ],
+ "classes": {
+  "mago": {
+   "nome": "Mago",
+   "dado_vida": 6,
+   "iniciativa": 0,
+   "sorte": 3,
+   "armadura_max": 0,
+   "niveis": [
+    {
+     "nivel": 1,
+     "xp": 0,
+     "bba": 0,
+     "salv": {
+      "veneno": 14,
+      "sopro": 15,
+      "polimorfia": 13,
+      "magia": 12,
+      "item_magico": 11
+     }
+    },
+    {
+     "nivel": 2,
+     "xp": 2500,
+     "bba": 1,
+     "salv": {
+      "veneno": 14,
+      "sopro": 15,
+      "polimorfia": 13,
+      "magia": 12,
+      "item_magico": 11
+     }
+    },
+    {
+     "nivel": 3,
+     "xp": 5000,
+     "bba": 1,
+     "salv": {
+      "veneno": 14,
+      "sopro": 15,
+      "polimorfia": 13,
+      "magia": 12,
+      "item_magico": 11
+     }
+    },
+    {
+     "nivel": 4,
+     "xp": 10000,
+     "bba": 2,
+     "salv": {
+      "veneno": 14,
+      "sopro": 15,
+      "polimorfia": 13,
+      "magia": 12,
+      "item_magico": 11
+     }
+    },
+    {
+     "nivel": 5,
+     "xp": 20000,
+     "bba": 2,
+     "salv": {
+      "veneno": 14,
+      "sopro": 15,
+      "polimorfia": 13,
+      "magia": 12,
+      "item_magico": 11
+     }
+    },
+    {
+     "nivel": 6,
+     "xp": 40000,
+     "bba": 3,
+     "salv": {
+      "veneno": 13,
+      "sopro": 13,
+      "polimorfia": 11,
+      "magia": 10,
+      "item_magico": 9
+     }
+    },
+    {
+     "nivel": 7,
+     "xp": 80000,
+     "bba": 3,
+     "salv": {
+      "veneno": 13,
+      "sopro": 13,
+      "polimorfia": 11,
+      "magia": 10,
+      "item_magico": 9
+     }
+    },
+    {
+     "nivel": 8,
+     "xp": 150000,
+     "bba": 4,
+     "salv": {
+      "veneno": 13,
+      "sopro": 13,
+      "polimorfia": 11,
+      "magia": 10,
+      "item_magico": 9
+     }
+    },
+    {
+     "nivel": 9,
+     "xp": 300000,
+     "bba": 4,
+     "salv": {
+      "veneno": 13,
+      "sopro": 13,
+      "polimorfia": 11,
+      "magia": 10,
+      "item_magico": 9
+     }
+    },
+    {
+     "nivel": 10,
+     "xp": 450000,
+     "bba": 5,
+     "salv": {
+      "veneno": 13,
+      "sopro": 13,
+      "polimorfia": 11,
+      "magia": 10,
+      "item_magico": 9
+     }
+    }
+   ],
+   "habilidades": [
+    "Conjuração de Magia: Magos podem canalizar o poder da magia de três formas diferentes: truques mágicos, feitiços e rituais. Seu Guia lhe deu suas magias iniciais.",
+    "Sentir Magia: Sendo naturalmente sensitivo ao mundo da magia, Magos podem determinar se uma pessoa, lugar ou coisa é mágica (requer concentração e alguns minutos).",
+    "Armadura: Magos não podem usar armadura."
+   ]
+  },
+  "ladino": {
+   "nome": "Ladino",
+   "dado_vida": 8,
+   "iniciativa": 2,
+   "sorte": 5,
+   "armadura_max": 2,
+   "niveis": [
+    {
+     "nivel": 1,
+     "xp": 0,
+     "bba": 0,
+     "salv": {
+      "veneno": 13,
+      "sopro": 16,
+      "polimorfia": 13,
+      "magia": 15,
+      "item_magico": 14
+     }
+    },
+    {
+     "nivel": 2,
+     "xp": 1500,
+     "bba": 1,
+     "salv": {
+      "veneno": 13,
+      "sopro": 16,
+      "polimorfia": 13,
+      "magia": 15,
+      "item_magico": 14
+     }
+    },
+    {
+     "nivel": 3,
+     "xp": 3000,
+     "bba": 1,
+     "salv": {
+      "veneno": 13,
+      "sopro": 16,
+      "polimorfia": 13,
+      "magia": 15,
+      "item_magico": 14
+     }
+    },
+    {
+     "nivel": 4,
+     "xp": 6000,
+     "bba": 2,
+     "salv": {
+      "veneno": 13,
+      "sopro": 16,
+      "polimorfia": 13,
+      "magia": 15,
+      "item_magico": 14
+     }
+    },
+    {
+     "nivel": 5,
+     "xp": 12000,
+     "bba": 3,
+     "salv": {
+      "veneno": 12,
+      "sopro": 15,
+      "polimorfia": 11,
+      "magia": 13,
+      "item_magico": 12
+     }
+    },
+    {
+     "nivel": 6,
+     "xp": 25000,
+     "bba": 3,
+     "salv": {
+      "veneno": 12,
+      "sopro": 15,
+      "polimorfia": 11,
+      "magia": 13,
+      "item_magico": 12
+     }
+    },
+    {
+     "nivel": 7,
+     "xp": 50000,
+     "bba": 4,
+     "salv": {
+      "veneno": 12,
+      "sopro": 15,
+      "polimorfia": 11,
+      "magia": 13,
+      "item_magico": 12
+     }
+    },
+    {
+     "nivel": 8,
+     "xp": 100000,
+     "bba": 5,
+     "salv": {
+      "veneno": 12,
+      "sopro": 15,
+      "polimorfia": 11,
+      "magia": 13,
+      "item_magico": 12
+     }
+    },
+    {
+     "nivel": 9,
+     "xp": 200000,
+     "bba": 5,
+     "salv": {
+      "veneno": 11,
+      "sopro": 14,
+      "polimorfia": 9,
+      "magia": 11,
+      "item_magico": 10
+     }
+    },
+    {
+     "nivel": 10,
+     "xp": 300000,
+     "bba": 6,
+     "salv": {
+      "veneno": 11,
+      "sopro": 14,
+      "polimorfia": 9,
+      "magia": 11,
+      "item_magico": 10
+     }
+    }
+   ],
+   "habilidades": [
+    "Favorecido pela Sorte: Ladinos recebem cinco Pontos de Sorte em vez dos três normais.",
+    "Altamente Perito: duas perícias adicionais no 1º nível e uma perícia adicional a cada nível ímpar seguinte (3º, 5º, 7º...). Em vez de ganhar uma nova perícia, pode melhorar uma que já possui em +2.",
+    "Armadura: Ladinos podem usar qualquer armadura mais leve do que peitoral de aço."
+   ]
+  },
+  "guerreiro": {
+   "nome": "Guerreiro",
+   "dado_vida": 10,
+   "iniciativa": 1,
+   "sorte": 3,
+   "armadura_max": 4,
+   "niveis": [
+    {
+     "nivel": 1,
+     "xp": 0,
+     "bba": 1,
+     "salv": {
+      "veneno": 14,
+      "sopro": 17,
+      "polimorfia": 15,
+      "magia": 17,
+      "item_magico": 16
+     }
+    },
+    {
+     "nivel": 2,
+     "xp": 2000,
+     "bba": 2,
+     "salv": {
+      "veneno": 14,
+      "sopro": 17,
+      "polimorfia": 15,
+      "magia": 17,
+      "item_magico": 16
+     }
+    },
+    {
+     "nivel": 3,
+     "xp": 4000,
+     "bba": 3,
+     "salv": {
+      "veneno": 13,
+      "sopro": 16,
+      "polimorfia": 14,
+      "magia": 14,
+      "item_magico": 15
+     }
+    },
+    {
+     "nivel": 4,
+     "xp": 8000,
+     "bba": 4,
+     "salv": {
+      "veneno": 13,
+      "sopro": 16,
+      "polimorfia": 14,
+      "magia": 14,
+      "item_magico": 15
+     }
+    },
+    {
+     "nivel": 5,
+     "xp": 16000,
+     "bba": 5,
+     "salv": {
+      "veneno": 11,
+      "sopro": 14,
+      "polimorfia": 12,
+      "magia": 12,
+      "item_magico": 13
+     }
+    },
+    {
+     "nivel": 6,
+     "xp": 32000,
+     "bba": 6,
+     "salv": {
+      "veneno": 11,
+      "sopro": 14,
+      "polimorfia": 12,
+      "magia": 12,
+      "item_magico": 13
+     }
+    },
+    {
+     "nivel": 7,
+     "xp": 64000,
+     "bba": 7,
+     "salv": {
+      "veneno": 10,
+      "sopro": 13,
+      "polimorfia": 11,
+      "magia": 11,
+      "item_magico": 12
+     }
+    },
+    {
+     "nivel": 8,
+     "xp": 120000,
+     "bba": 8,
+     "salv": {
+      "veneno": 10,
+      "sopro": 13,
+      "polimorfia": 11,
+      "magia": 11,
+      "item_magico": 12
+     }
+    },
+    {
+     "nivel": 9,
+     "xp": 240000,
+     "bba": 9,
+     "salv": {
+      "veneno": 8,
+      "sopro": 11,
+      "polimorfia": 9,
+      "magia": 9,
+      "item_magico": 10
+     }
+    },
+    {
+     "nivel": 10,
+     "xp": 360000,
+     "bba": 10,
+     "salv": {
+      "veneno": 8,
+      "sopro": 11,
+      "polimorfia": 9,
+      "magia": 9,
+      "item_magico": 10
+     }
+    }
+   ],
+   "habilidades": [
+    "Especialização em Arma: +1 para acertar e +2 de dano com a arma favorita.",
+    "Táticas: a criação de personagem concede a primeira Tática; ganha outra nos níveis 3, 6 e 9. Podem ser escolhidas mais de uma vez e os bônus acumulam.",
+    "Armadura: Guerreiros podem usar qualquer armadura."
+   ]
+  }
+ },
+ "taticas": {
+  "Lutador Defensivo": {
+   "descricao": "+1 CA",
+   "ca": 1
+  },
+  "Ligeiro": {
+   "descricao": "+1 Iniciativa",
+   "iniciativa": 1
+  },
+  "Grande Golpe": {
+   "descricao": "+1 de dano com todas as armas",
+   "dano": 1
+  },
+  "Resiliência": {
+   "descricao": "+1 em todas as jogadas de salvamento",
+   "salvamento": 1
+  },
+  "Especialista em Arma": {
+   "descricao": "Recebe Especialização em Arma com outra arma",
+   "especializacao_extra": true
+  }
+ },
+ "taticas_nivel": [
+  3,
+  6,
+  9
+ ],
+ "pericias_ladino_nivel": [
+  3,
+  5,
+  7,
+  9
+ ],
+ "armaduras": {
+  "couro": {
+   "nome": "Armadura de couro",
+   "ca": 2,
+   "rank": 1
+  },
+  "camisao_malha": {
+   "nome": "Camisão de malha",
+   "ca": 4,
+   "rank": 2
+  },
+  "peitoral_aco": {
+   "nome": "Peitoral de aço e cota de malha",
+   "ca": 6,
+   "rank": 3
+  },
+  "completa": {
+   "nome": "Armadura completa",
+   "ca": 8,
+   "rank": 4
+  }
+ },
+ "armadura_limites": {
+  "couro": 1,
+  "camisao_malha": 2,
+  "malha": 2,
+  "completa": 4
+ },
+ "escudos": {
+  "simples": {
+   "nome": "Escudo simples",
+   "ca": 1
+  },
+  "reforcado": {
+   "nome": "Escudo reforçado",
+   "ca": 2
+  }
+ },
+ "armas": {
+  "adaga": {
+   "nome": "Adaga",
+   "dado": "d4",
+   "tipo": "corpo"
+  },
+  "funda": {
+   "nome": "Funda",
+   "dado": "d4",
+   "tipo": "distancia"
+  },
+  "clava": {
+   "nome": "Clava",
+   "dado": "d4",
+   "tipo": "corpo"
+  },
+  "bengala": {
+   "nome": "Bengala",
+   "dado": "d4",
+   "tipo": "corpo"
+  },
+  "espada_treino": {
+   "nome": "Espada de treino de madeira",
+   "dado": "d4",
+   "tipo": "corpo"
+  },
+  "lanca": {
+   "nome": "Lança",
+   "dado": "d6",
+   "tipo": "corpo"
+  },
+  "cajado": {
+   "nome": "Cajado",
+   "dado": "d6",
+   "tipo": "corpo"
+  },
+  "maca": {
+   "nome": "Maça",
+   "dado": "d6",
+   "tipo": "corpo"
+  },
+  "arco": {
+   "nome": "Arco",
+   "dado": "d6",
+   "tipo": "distancia"
+  },
+  "espada_curta": {
+   "nome": "Espada curta",
+   "dado": "d6",
+   "tipo": "corpo"
+  },
+  "machado_mao": {
+   "nome": "Machado de mão",
+   "dado": "d6",
+   "tipo": "corpo"
+  },
+  "bengala_espada": {
+   "nome": "Bengala-espada",
+   "dado": "d6",
+   "tipo": "corpo"
+  },
+  "espada_longa": {
+   "nome": "Espada longa",
+   "dado": "d8",
+   "tipo": "corpo"
+  },
+  "machado_batalha": {
+   "nome": "Machado de batalha",
+   "dado": "d8",
+   "tipo": "corpo"
+  },
+  "arco_longo": {
+   "nome": "Arco longo",
+   "dado": "d8",
+   "tipo": "distancia"
+  },
+  "espada_larga": {
+   "nome": "Espada larga",
+   "dado": "d10",
+   "tipo": "corpo",
+   "duas_maos": true
+  },
+  "machado_grande": {
+   "nome": "Machado grande",
+   "dado": "d10",
+   "tipo": "corpo",
+   "duas_maos": true
+  },
+  "lanca_cavalaria": {
+   "nome": "Lança de cavalaria",
+   "dado": "d10",
+   "tipo": "corpo"
+  },
+  "alabarda": {
+   "nome": "Alabarda",
+   "dado": "d10",
+   "tipo": "corpo",
+   "duas_maos": true
+  }
+ },
+ "familiar": {
+  "nome": "Familiar",
+  "descricao": "Dado de Vida 1d4 (3 PV), CA 12, ataque +1 e Distração"
+ }
+}

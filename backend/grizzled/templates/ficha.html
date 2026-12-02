@@ -1,0 +1,78 @@
+{% macro pagina(p, modo) %}
+<section class="pagina">
+  <div class="cab">
+    <div>
+      <h1>{{ p.nome_personagem }}</h1>
+      <div class="sub">Jogador: {{ p.jogador }}{% if p.classe_nome %} · {{ p.classe_nome }}{% endif %}{% if p.nivel %} · Nível {{ p.nivel }}{% endif %}</div>
+    </div>
+    <div class="xp">Experiência<br><b>{{ "{:,}".format(p.xp).replace(",", ".") }}</b></div>
+  </div>
+
+  <div class="linha">
+    <div class="atr">
+      {% for k, nome in [("FOR","Força"),("DES","Destreza"),("CON","Constituição"),("INT","Inteligência"),("SAB","Sabedoria"),("CAR","Carisma")] %}
+      <div class="a{% if p.atributos[k].valor > 19 %} aviso{% endif %}"><div class="n">{{ nome }}</div><div class="v">{{ p.atributos[k].valor }}</div><div class="m">{{ "%+d"|format(p.atributos[k].mod) }}</div></div>
+      {% endfor %}
+    </div>
+    <div class="lado caixa">
+      <div><span>Idiomas</span><b>{{ p.idiomas if p.idiomas is not none else "—" }}</b></div>
+      <div><span>Máximo de aliados</span><b>{{ p.max_aliados if p.max_aliados is not none else "—" }}</b></div>
+      <div><span>Salv. controle de mente</span><b>{{ p.salv_controle_mente if p.salv_controle_mente is not none else "—" }}</b></div>
+    </div>
+  </div>
+
+  <div class="combate">
+    {% for nome, v in [("Classe de Armadura", p.ca), ("Pontos de Vida", p.pv), ("Pontos de Sorte", p.sorte)] %}
+    <div class="c"><div class="n">{{ nome }}</div><div class="v">{{ v if v is not none else "—" }}</div></div>
+    {% endfor %}
+    {% for nome, v in [("Iniciativa", p.iniciativa), ("Bônus Base de Ataque", p.bba)] %}
+    <div class="c"><div class="n">{{ nome }}</div><div class="v">{{ ("%+d"|format(v)) if v is not none else "—" }}</div></div>
+    {% endfor %}
+    {% for nome, v in [("Veneno", p.salv_veneno), ("Sopro", p.salv_sopro), ("Polimorfia", p.salv_polimorfia), ("Magia", p.salv_magia), ("Item mágico", p.salv_item_magico)] %}
+    <div class="c sv"><div class="n">Salv. {{ nome }}</div><div class="v">{{ v if v is not none else "—" }}</div></div>
+    {% endfor %}
+  </div>
+
+  <div class="caixa">
+    <h2>Armas</h2>
+    {% if p.armas %}
+    <table class="armas"><tr><th>Arma</th><th>Tipo</th><th>Para acertar</th><th>Dano</th></tr>
+      {% for a in p.armas %}<tr><td>{{ a.nome }}{% if a.especializada %} ★{% endif %}</td><td>{{ "corpo a corpo" if a.tipo == "corpo" else "à distância" }}</td><td>{{ "%+d"|format(a.acertar) }}</td><td>{{ a.dano }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<div class="vazio">Sem armas.</div>{% endif %}
+  </div>
+
+  <div class="cols">
+    <div class="caixa">
+      <h2>Perícias</h2>
+      {% if p.pericias %}<ul>{% for x in p.pericias %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<div class="vazio">Nenhuma.</div>{% endif %}
+      <h2 style="margin-top:2mm">Habilidades de classe</h2>
+      {% if p.habilidades_classe %}<ul>{% for x in p.habilidades_classe %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<div class="vazio">—</div>{% endif %}
+      {% if p.taticas %}<h2 style="margin-top:2mm">Táticas</h2><ul>{% for t in p.taticas %}<li><b>{{ t.nome }}</b>{% if t.descricao %}: {{ t.descricao }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div class="caixa">
+      <h2>Equipamento</h2>
+      {% if p.equipamento or p.itens %}<ul>{% for x in p.equipamento %}<li>{{ x }}</li>{% endfor %}{% for x in p.itens %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<div class="vazio">Nenhum.</div>{% endif %}
+      {% if p.itens_magicos %}<h2 style="margin-top:2mm">Itens mágicos</h2><ul>{% for x in p.itens_magicos %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+      {% if p.magias %}<h2 style="margin-top:2mm">Magias · {{ p.magias.guia }}</h2>
+        <ul><li><b>Truques:</b> {{ p.magias.truques|join(", ") }}</li><li><b>Feitiços:</b> {{ p.magias.feiticos|join(", ") }}</li><li><b>Rituais:</b> {{ p.magias.rituais|join(", ") }}</li></ul>{% endif %}
+      {% if p.aliados %}<h2 style="margin-top:2mm">Amigos, contratados e aliados</h2><ul>{% for a in p.aliados %}<li><b>{{ a.nome }}{% if a.quantidade > 1 %} (×{{ a.quantidade }}){% endif %}</b> — {{ a.stats }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  </div>
+
+  <div class="caixa historia">
+    <h2>História</h2>
+    {% for h in p.historia %}
+    <div class="sec">
+      <b>{{ h.ficha }}: {{ h.titulo }}</b>{% if h.com %} <span class="com">Com: {{ h.com }}</span>{% endif %}
+      {% if modo == "completo" and h.texto %}<p>{{ h.texto }}</p>{% endif %}
+      {% for q in h.perguntas if q.resposta %}<p class="resp"><i>{{ q.pergunta }}</i> {{ q.resposta }}</p>{% endfor %}
+    </div>
+    {% else %}<div class="vazio">A história ainda não foi contada.</div>{% endfor %}
+  </div>
+
+  {% if p.notas %}
+  <div class="caixa notas"><h2>Notas</h2><ul>{% for n in p.notas %}<li>{{ n }}</li>{% endfor %}</ul></div>
+  {% endif %}
+</section>
+{% endmacro %}

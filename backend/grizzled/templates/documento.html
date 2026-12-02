@@ -1,0 +1,3 @@
+{% from "ficha.html" import pagina %}<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>{{ titulo }}</title><style>{{ css|safe }}</style></head>
+<body>{% for p, modo in paginas %}{{ pagina(p, modo) }}{% endfor %}</body></html>

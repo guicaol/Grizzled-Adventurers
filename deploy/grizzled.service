@@ -1,0 +1,18 @@
+# /etc/systemd/system/grizzled.service
+[Unit]
+Description=Grizzled Adventurers - Ficha Conjunta
+After=network.target
+
+[Service]
+User=grizzled
+WorkingDirectory=/opt/grizzled/backend
+Environment=GRIZZLED_DB=sqlite:////opt/grizzled/backend/data/grizzled.db
+# UM único processo: o estado em memória e os ids dependem disso. Sem log de acesso (tokens na URL).
+ExecStart=/opt/grizzled/venv/bin/uvicorn grizzled.main:criar_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/grizzled/backend/data
+
+[Install]
+WantedBy=multi-user.target
