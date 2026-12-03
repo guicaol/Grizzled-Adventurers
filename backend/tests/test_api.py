@@ -287,6 +287,7 @@ def test_pdf_so_depois_de_finalizar_e_so_dono_ou_mestre(app, http):
         a = ator([n for n in jogs if jogs[n]["jogador_id"] == j["id"]][0])
         if pend["taticas"] or pend["pericias"] or pend["armas_extra"]:
             sv.aplicar(cod, a, {"acao": "definir_classe", "subescolhas": {"taticas": ["Ligeiro"] * pend["taticas"], "armas_extra": ["adaga"] * pend["armas_extra"], "pericias": ["Escalada"] * pend["pericias"]}})
+        sv.aplicar(cod, a, {"acao": "definir_personagem", "nome": f"Herói {j['nome']}"})
     sv.aplicar(cod, mestre, {"acao": "finalizar"})
 
     ana = jogs["Ana"]

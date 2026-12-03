@@ -1,78 +1,132 @@
+{# Folha de personagem no padrão da ficha oficial: A4 paisagem; metade esquerda = rastreio da criação, metade direita = ficha. #}
+{% macro d6(fill="#d8d1bf", stroke="none", pip="#ffffff") %}<svg viewBox="0 0 40 40" class="ico"><rect x="4" y="4" width="32" height="32" rx="7" fill="{{ fill }}" stroke="{{ stroke }}" stroke-width="1.6"/><circle cx="14" cy="14" r="2.8" fill="{{ pip }}"/><circle cx="26" cy="26" r="2.8" fill="{{ pip }}"/><circle cx="26" cy="14" r="2.8" fill="{{ pip }}"/><circle cx="14" cy="26" r="2.8" fill="{{ pip }}"/></svg>{% endmacro %}
+{% macro d8(fill="#d8d1bf", stroke="none", pip="#ffffff") %}<svg viewBox="0 0 40 40" class="ico"><polygon points="20,3 36,13 36,28 20,38 4,28 4,13" fill="{{ fill }}" stroke="{{ stroke }}" stroke-width="1.6" stroke-linejoin="round"/><polygon points="20,10 28,26 12,26" fill="{{ pip }}" stroke="none"/></svg>{% endmacro %}
+{% macro sinal(v) %}{{ ("%+d"|format(v)) if v is not none else "—" }}{% endmacro %}
+{% macro val(v) %}{{ v if v is not none else "—" }}{% endmacro %}
+
 {% macro pagina(p, modo) %}
-<section class="pagina">
-  <div class="cab">
-    <div>
-      <h1>{{ p.nome_personagem }}</h1>
-      <div class="sub">Jogador: {{ p.jogador }}{% if p.classe_nome %} · {{ p.classe_nome }}{% endif %}{% if p.nivel %} · Nível {{ p.nivel }}{% endif %}</div>
-    </div>
-    <div class="xp">Experiência<br><b>{{ "{:,}".format(p.xp).replace(",", ".") }}</b></div>
-  </div>
+{% set etapas = [("juventude","Sua Juventude","d8",false),("primeira_aventura","Sua Primeira Aventura","d8",true),("doce_recompensa","Doce Recompensa","d6",false),("escapamos","Escapamos por Pouco","d6",true),("recompensa_amarga","Recompensa Amarga","d8",false),("rivalidade","Uma Rivalidade Amigável","d6",true)] %}
+<section class="pagina {{ modo }}">
 
-  <div class="linha">
-    <div class="atr">
-      {% for k, nome in [("FOR","Força"),("DES","Destreza"),("CON","Constituição"),("INT","Inteligência"),("SAB","Sabedoria"),("CAR","Carisma")] %}
-      <div class="a{% if p.atributos[k].valor > 19 %} aviso{% endif %}"><div class="n">{{ nome }}</div><div class="v">{{ p.atributos[k].valor }}</div><div class="m">{{ "%+d"|format(p.atributos[k].mod) }}</div></div>
-      {% endfor %}
+  <!-- ============ METADE ESQUERDA: criação ============ -->
+  <div class="metade esq">
+    <p class="legenda">Dados rolados</p>
+    <div class="dados">
+      {% for i in range(3) %}<div class="moldura dado">{{ d6("#e4dfd0", "none", "#e4dfd0") }}<b>{{ p.dados.d6[i] if p.dados.d6|length > i else "" }}</b></div>{% endfor %}
+      {% for i in range(3) %}<div class="moldura dado">{{ d8("#e4dfd0", "none", "#e4dfd0") }}<b>{{ p.dados.d8[i] if p.dados.d8|length > i else "" }}</b></div>{% endfor %}
     </div>
-    <div class="lado caixa">
-      <div><span>Idiomas</span><b>{{ p.idiomas if p.idiomas is not none else "—" }}</b></div>
-      <div><span>Máximo de aliados</span><b>{{ p.max_aliados if p.max_aliados is not none else "—" }}</b></div>
-      <div><span>Salv. controle de mente</span><b>{{ p.salv_controle_mente if p.salv_controle_mente is not none else "—" }}</b></div>
-    </div>
-  </div>
 
-  <div class="combate">
-    {% for nome, v in [("Classe de Armadura", p.ca), ("Pontos de Vida", p.pv), ("Pontos de Sorte", p.sorte)] %}
-    <div class="c"><div class="n">{{ nome }}</div><div class="v">{{ v if v is not none else "—" }}</div></div>
-    {% endfor %}
-    {% for nome, v in [("Iniciativa", p.iniciativa), ("Bônus Base de Ataque", p.bba)] %}
-    <div class="c"><div class="n">{{ nome }}</div><div class="v">{{ ("%+d"|format(v)) if v is not none else "—" }}</div></div>
-    {% endfor %}
-    {% for nome, v in [("Veneno", p.salv_veneno), ("Sopro", p.salv_sopro), ("Polimorfia", p.salv_polimorfia), ("Magia", p.salv_magia), ("Item mágico", p.salv_item_magico)] %}
-    <div class="c sv"><div class="n">Salv. {{ nome }}</div><div class="v">{{ v if v is not none else "—" }}</div></div>
-    {% endfor %}
-  </div>
+    <div class="corpo">
+      <div class="etapas">
+        {% for fid, nome, dado, com in etapas %}
+        {% set h = p.historia|selectattr("ficha_id", "equalto", fid)|first %}
+        <div class="etapa">
+          <div class="titulo">{% if dado == "d6" %}{{ d6("#efeadc", "#a99b7a", "#a99b7a") }}{% else %}{{ d8("#efeadc", "#a99b7a", "#a99b7a") }}{% endif %}<span>{{ nome }}</span></div>
+          {% if h %}
+            <div class="escolha"><b>{{ h.titulo }}</b>{% if com %} <span class="com">· com: {{ h.com or "—" }}</span>{% endif %}</div>
+            {% if modo == "completo" and h.texto %}<p class="texto">{{ h.texto }}</p>{% endif %}
+            {% for q in h.perguntas if q.resposta %}<p class="resp"><i>{{ q.pergunta }}</i> {{ q.resposta }}</p>{% endfor %}
+          {% else %}{% if com %}<div class="escolha"><span class="com">com:</span></div>{% endif %}{% endif %}
+        </div>
+        {% endfor %}
+      </div>
 
-  <div class="caixa">
-    <h2>Armas</h2>
-    {% if p.armas %}
-    <table class="armas"><tr><th>Arma</th><th>Tipo</th><th>Para acertar</th><th>Dano</th></tr>
-      {% for a in p.armas %}<tr><td>{{ a.nome }}{% if a.especializada %} ★{% endif %}</td><td>{{ "corpo a corpo" if a.tipo == "corpo" else "à distância" }}</td><td>{{ "%+d"|format(a.acertar) }}</td><td>{{ a.dano }}</td></tr>{% endfor %}
-    </table>
-    {% else %}<div class="vazio">Sem armas.</div>{% endif %}
-  </div>
-
-  <div class="cols">
-    <div class="caixa">
-      <h2>Perícias</h2>
-      {% if p.pericias %}<ul>{% for x in p.pericias %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<div class="vazio">Nenhuma.</div>{% endif %}
-      <h2 style="margin-top:2mm">Habilidades de classe</h2>
-      {% if p.habilidades_classe %}<ul>{% for x in p.habilidades_classe %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<div class="vazio">—</div>{% endif %}
-      {% if p.taticas %}<h2 style="margin-top:2mm">Táticas</h2><ul>{% for t in p.taticas %}<li><b>{{ t.nome }}</b>{% if t.descricao %}: {{ t.descricao }}{% endif %}</li>{% endfor %}</ul>{% endif %}
-    </div>
-    <div class="caixa">
-      <h2>Equipamento</h2>
-      {% if p.equipamento or p.itens %}<ul>{% for x in p.equipamento %}<li>{{ x }}</li>{% endfor %}{% for x in p.itens %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<div class="vazio">Nenhum.</div>{% endif %}
-      {% if p.itens_magicos %}<h2 style="margin-top:2mm">Itens mágicos</h2><ul>{% for x in p.itens_magicos %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
-      {% if p.magias %}<h2 style="margin-top:2mm">Magias · {{ p.magias.guia }}</h2>
-        <ul><li><b>Truques:</b> {{ p.magias.truques|join(", ") }}</li><li><b>Feitiços:</b> {{ p.magias.feiticos|join(", ") }}</li><li><b>Rituais:</b> {{ p.magias.rituais|join(", ") }}</li></ul>{% endif %}
-      {% if p.aliados %}<h2 style="margin-top:2mm">Amigos, contratados e aliados</h2><ul>{% for a in p.aliados %}<li><b>{{ a.nome }}{% if a.quantidade > 1 %} (×{{ a.quantidade }}){% endif %}</b> — {{ a.stats }}</li>{% endfor %}</ul>{% endif %}
+      <div class="atrs">
+        {% for k, nome in [("FOR","Força"),("DES","Destreza"),("CON","Constituição"),("INT","Inteligência"),("SAB","Sabedoria"),("CAR","Carisma")] %}
+        <div class="atr-linha"><span class="rot">{{ nome }}:</span><span class="base">+5 ⇒</span><b class="fin{% if p.atributos[k].valor > 19 %} aviso{% endif %}">{{ p.atributos[k].valor }}</b></div>
+        {% endfor %}
+        <div class="sec">Pontos de experiência</div><div class="xp">{{ "{:,}".format(p.xp).replace(",", ".") }}</div>
+        <div class="sec">Perícias</div>
+        {% if p.pericias %}<ul>{% for x in p.pericias %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<div class="vazio">—</div>{% endif %}
+      </div>
     </div>
   </div>
 
-  <div class="caixa historia">
-    <h2>História</h2>
-    {% for h in p.historia %}
-    <div class="sec">
-      <b>{{ h.ficha }}: {{ h.titulo }}</b>{% if h.com %} <span class="com">Com: {{ h.com }}</span>{% endif %}
-      {% if modo == "completo" and h.texto %}<p>{{ h.texto }}</p>{% endif %}
-      {% for q in h.perguntas if q.resposta %}<p class="resp"><i>{{ q.pergunta }}</i> {{ q.resposta }}</p>{% endfor %}
-    </div>
-    {% else %}<div class="vazio">A história ainda não foi contada.</div>{% endfor %}
-  </div>
+  <div class="divisor"></div>
 
-  {% if p.notas %}
-  <div class="caixa notas"><h2>Notas</h2><ul>{% for n in p.notas %}<li>{{ n }}</li>{% endfor %}</ul></div>
-  {% endif %}
+  <!-- ============ METADE DIREITA: ficha ============ -->
+  <div class="metade dir">
+    <div class="cab">
+      <div>
+        <div class="campo"><span>Nome:</span><b>{{ p.nome_personagem }}</b></div>
+        <div class="campo"><span>Jogador:</span><b>{{ p.jogador }}</b></div>
+        <div class="campo"><span>Classe:</span><b>{{ p.classe_nome or "—" }}</b></div>
+        <div class="campo"><span>Nível:</span><b>{{ p.nivel or "—" }}</b></div>
+      </div>
+      <div>
+        <div class="campo"><span>Tendência:</span><b></b></div>
+        <div class="campo"><span>Experiência:</span><b>{{ "{:,}".format(p.xp).replace(",", ".") }}</b></div>
+        <div class="campo"><span>Bônus base de ataque:</span><b>{{ sinal(p.bba) }}</b></div>
+        <div class="campo"><span>Iniciativa</span><b>{{ sinal(p.iniciativa) }}</b></div>
+      </div>
+    </div>
+    <div class="regua"></div>
+
+    <div class="duas">
+      <!-- coluna A: atributos, salvamentos, armas -->
+      <div class="colA">
+        {% set mod = p.atributos %}
+        {% for k, nome, cap, v in [
+          ("FOR","Força","acerto corpo a corpo<br>dano corpo a corpo", sinal(mod.FOR.mod)),
+          ("DES","Destreza","acerto à distância<br>classe de armadura<br>iniciativa", sinal(mod.DES.mod)),
+          ("CON","Constituição","pontos de vida<br>por nível", sinal(mod.CON.mod)),
+          ("INT","Inteligência","idiomas<br>conhecidos", val(p.idiomas)),
+          ("SAB","Sabedoria","salvamento contra<br>controle de mente", val(p.salv_controle_mente)),
+          ("CAR","Carisma","nº máximo de<br>aliados", val(p.max_aliados))] %}
+        <div class="linha-atr">
+          <span class="rot">{{ nome }}</span>
+          <div class="moldura caixa{% if mod[k].valor > 19 %} aviso{% endif %}">{{ mod[k].valor }}</div>
+          <span class="cap">{{ cap|safe }}<b>{{ v }}</b></span>
+        </div>
+        {% endfor %}
+
+        <div class="regua fina"></div>
+        <div class="sec centro">Jogadas de salvamento</div>
+        <div class="circulos">
+          {% for nome, v in [("Veneno", p.salv_veneno), ("Sopro", p.salv_sopro), ("Polimorfia", p.salv_polimorfia), ("Magia", p.salv_magia), ("Item mágico", p.salv_item_magico)] %}
+          <div class="salv"><div class="anel"><b>{{ val(v) }}</b></div><span>{{ nome }}</span></div>
+          {% endfor %}
+        </div>
+
+        <div class="regua fina"></div>
+        <div class="sec centro">Armas</div>
+        {% for a in p.armas %}
+        <div class="arma"><span class="nome">{{ a.nome }}{% if a.especializada %} ★{% endif %}</span><span class="n">para acertar <b>{{ sinal(a.acertar) }}</b></span><span class="n">dano <b>{{ a.dano }}</b></span></div>
+        {% endfor %}
+        {% for i in range([0, 3 - p.armas|length]|max) %}<div class="arma"><span class="nome"></span><span class="n">para acertar</span><span class="n">dano</span></div>{% endfor %}
+
+        <img class="logo" src="logo.png" alt="Grizzled Adventurers">
+      </div>
+
+      <div class="vert"></div>
+
+      <!-- coluna B: CA / sorte / PV e listas -->
+      <div class="colB">
+        <div class="formas">
+          <div class="forma"><svg viewBox="0 0 60 70"><path d="M6 8 Q30 2 54 8 L54 38 Q52 56 30 68 Q8 56 6 38 Z" fill="none" stroke="#6d6046" stroke-width="2" stroke-linejoin="round"/></svg><b>{{ val(p.ca) }}</b><span>Classe de<br>armadura</span></div>
+          <div class="forma"><svg viewBox="0 0 60 70"><path d="M30 6 L56 33 L30 60 L4 33 Z" fill="none" stroke="#6d6046" stroke-width="2" stroke-linejoin="round"/></svg><b>{{ val(p.sorte) }}</b><span>Pontos<br>de sorte</span></div>
+          <div class="forma"><svg viewBox="0 0 60 70"><path d="M30 60 C6 42 2 26 10 16 C18 8 28 12 30 20 C32 12 42 8 50 16 C58 26 54 42 30 60 Z" fill="none" stroke="#6d6046" stroke-width="2" stroke-linejoin="round"/></svg><b>{{ val(p.pv) }}</b><span>Pontos<br>de vida</span></div>
+        </div>
+        <div class="regua fina"></div>
+
+        <div class="sec">Perícias:</div>
+        {% if p.pericias %}<p class="inline">{{ p.pericias|join(" · ") }}</p>{% else %}<div class="vazio">—</div>{% endif %}
+
+        <div class="sec">Habilidades de classe:</div>
+        <ul>{% for x in p.habilidades_classe %}<li>{{ x }}</li>{% endfor %}{% for t in p.taticas %}<li><b>{{ t.nome }}</b>{% if t.descricao %}: {{ t.descricao }}{% endif %}</li>{% endfor %}</ul>
+        {% if not p.habilidades_classe and not p.taticas %}<div class="vazio">—</div>{% endif %}
+
+        <div class="sec">Amigos, contratados e aliados:</div>
+        {% if p.aliados %}<ul>{% for a in p.aliados %}<li><b>{{ a.nome }}{% if a.quantidade > 1 %} ×{{ a.quantidade }}{% endif %}</b> — {{ a.stats }}</li>{% endfor %}</ul>{% else %}<div class="vazio">—</div>{% endif %}
+
+        <div class="sec">Equipamento:</div>
+        <ul>{% for x in p.equipamento %}<li>{{ x }}</li>{% endfor %}{% for x in p.itens %}<li>{{ x }}</li>{% endfor %}{% for x in p.itens_magicos %}<li>✦ {{ x }}</li>{% endfor %}</ul>
+        {% if not p.equipamento and not p.itens and not p.itens_magicos %}<div class="vazio">—</div>{% endif %}
+        {% if p.magias %}<p class="inline"><b>Magias · {{ p.magias.guia }}.</b> Truques: {{ p.magias.truques|join(", ") }}. Feitiços: {{ p.magias.feiticos|join(", ") }}. Rituais: {{ p.magias.rituais|join(", ") }}.</p>{% endif %}
+        {% if p.notas %}<div class="sec">Notas:</div><ul>{% for n in p.notas %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+
+      </div>
+    </div>
+  </div>
 </section>
 {% endmacro %}

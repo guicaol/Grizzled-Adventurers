@@ -16,7 +16,7 @@ def rotulo_opcao(e: Efeito) -> str:
     """Texto curto para mostrar uma opção de `choose` na interface."""
     if e.type == "group":
         return e.get("label", "Pacote")
-    if e.type in ("free_text", "choose_weapon", "choose_armor"):
+    if e.type in ("free_text", "choose_weapon", "choose_armor", "choose_spell"):
         return e.get("label", e.type)
     if e.type == "attr":
         return f"{e['value']:+d} {e['attr']}"
@@ -76,6 +76,12 @@ def resolver(
                 saida.append({"type": "item", "value": txt})
             else:
                 saida.append({"type": "note", "value": f"{e.get('label', '')}: {txt}"})
+        elif t == "choose_spell":
+            nome = sub.get(e.id)
+            if not isinstance(nome, str) or nome not in cont.lista_magias(e["kind"]):
+                erro(e, f"Escolha na lista: {e.get('label', '')}")
+                continue
+            saida.append({"type": "note", "value": f"{e.get('label', '')}: {nome}"})
         elif t == "choose_weapon":
             sel = sub.get(e.id)
             mn, mx, filtro = e.get("min", 1), e.get("max", 1), e.get("filtro", "todas")

@@ -7,7 +7,7 @@ export function FichaPersonagem({ p, riscados }: { p: Personagem; riscados?: boo
   return (
     <div className="personagem">
       <header>
-        <div><h3>{p.nome_personagem}</h3><small>Jogador: {p.jogador}{p.classe_nome ? ` · ${p.classe_nome}` : " · classe a definir"}{p.nivel ? ` · Nível ${p.nivel}` : ""}</small></div>
+        <div><h3>{p.personagem_nomeado ? p.nome_personagem : <span className="sem-nome">Sem nome ainda</span>}</h3><small>Jogador: {p.jogador}{p.classe_nome ? ` · ${p.classe_nome}` : " · classe a definir"}{p.nivel ? ` · Nível ${p.nivel}` : ""}</small></div>
         <div className="xp">XP<b>{p.xp.toLocaleString("pt-BR")}</b></div>
       </header>
       {p.avisos.map(a => <div key={a} className="aviso">⚠ {a}</div>)}
@@ -17,9 +17,9 @@ export function FichaPersonagem({ p, riscados }: { p: Personagem; riscados?: boo
         ))}
       </div>
       <div className="grade5">
-        <div className="cx"><span>CA</span><b>{V(p.ca)}</b></div><div className="cx"><span>PV</span><b>{V(p.pv)}</b></div>
+        <div className="cx" title="Classe de armadura"><span>CA</span><b>{V(p.ca)}</b></div><div className="cx"><span>PV</span><b>{V(p.pv)}</b></div>
         <div className="cx"><span>Sorte</span><b>{V(p.sorte)}</b></div><div className="cx"><span>Iniciativa</span><b>{p.iniciativa === undefined ? "—" : sinal(p.iniciativa)}</b></div>
-        <div className="cx"><span>BBA</span><b>{p.bba === undefined ? "—" : sinal(p.bba)}</b></div>
+        <div className="cx"><span>Bônus de ataque</span><b>{p.bba === undefined ? "—" : sinal(p.bba)}</b></div>
       </div>
       <div className="grade5 sv">
         {([["Veneno", p.salv_veneno], ["Sopro", p.salv_sopro], ["Polimorfia", p.salv_polimorfia], ["Magia", p.salv_magia], ["Item mágico", p.salv_item_magico]] as const).map(([n, v]) => (

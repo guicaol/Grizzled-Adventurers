@@ -49,19 +49,22 @@ def test_nao_entra_depois_do_lobby_nem_passa_de_6():
         acoes.adicionar_jogador(m.est, "Gil")
 
 
-def test_dados_so_uma_vez_digital_e_fisicos_validos():
+def test_dados_podem_ser_rolados_de_novo_ou_editados_e_fisicos_validos():
     m = MesaTeste(["Ana", "Bruno"])
     m.exec("Ana", acao="rolar_dados")
     assert len(m.est["dados"]) == 6
-    with erro("ja_tem_dados"):
-        m.exec("Ana", acao="rolar_dados")
+    m.exec("Ana", acao="rolar_dados")  # rolar de novo troca os dados, sem acumular
+    assert len(m.est["dados"]) == 6
+    m.dados("Ana", [1, 2, 3], [4, 5, 6])  # editar também troca
+    assert sorted(d["valor"] for d in m.est["dados"]) == [1, 2, 3, 4, 5, 6]
+    assert "editou os dados" in m.est["eventos"][-1]["texto"]
     with erro("dados_invalidos"):
         m.dados("Bruno", [9, 1, 1], [1, 1, 1])
     with erro("dados_invalidos"):
         m.dados("Bruno", [1, 1, 1], [7, 1, 1])
     m.dados("Bruno", [1, 2, 3], [4, 5, 6])
     assert {d["origem"] for d in m.est["dados"] if d["jogador_id"] == m.ids["Bruno"]} == {"fisica"}
-    assert any("(física)" in e["texto"] for e in m.est["eventos"])
+    assert any("(dados físicos)" in e["texto"] for e in m.est["eventos"])
 
 
 def test_so_a_ficha_na_mao_e_so_na_vez():
@@ -249,16 +252,24 @@ def test_ficha_2_so_chega_ao_assento_0_depois_que_ele_passa_a_1():
     assert m.na_mao("Ana") == "primeira_aventura" and m.na_mao("Bruno") == "juventude"
 
 
-def test_ficha_que_chega_a_quem_ainda_tem_outra_entra_na_fila_na_ordem_do_livro():
+def test_fichas_passam_uma_a_uma_sem_acumular_na_fila():
+    """Cada jogador segura uma ficha só; a confirmada espera o próximo assento ficar livre."""
     from grizzled.engine.esteira import fila_do_jogador
     m = MesaTeste(["Ana", "Bruno", "Carla"])
     for n in m.ids:
         m.dados(n, [1, 2, 3], [1, 2, 3])
     m.iniciar()
     m.jogar("Ana", "juventude", 1)
+    assert (m.na_mao("Ana"), m.na_mao("Bruno")) == ("primeira_aventura", "juventude")
     m.jogar("Ana", "primeira_aventura", 2, "guerreiro")
-    assert fila_do_jogador(m.cont, m.est, m.ids["Bruno"]) == ["juventude", "primeira_aventura"]
-    assert m.na_mao("Bruno") == "juventude"
+    # Bruno ainda segura a juventude: a 2ª ficha espera com a Ana e ela não recebe a 3ª
+    assert m.na_mao("Ana") is None and m.na_mao("Bruno") == "juventude"
+    assert fila_do_jogador(m.cont, m.est, m.ids["Bruno"]) == ["juventude"]
+    assert m.est["posse"]["primeira_aventura"]["situacao"] == "passando"
+    assert m.est["posse"]["doce_recompensa"]["situacao"] == "aguardando"
+    m.jogar("Bruno", "juventude", 1)
+    # tudo anda um passo junto: Carla pega a 1ª, Bruno a 2ª, Ana a 3ª
+    assert (m.na_mao("Ana"), m.na_mao("Bruno"), m.na_mao("Carla")) == ("doce_recompensa", "primeira_aventura", "juventude")
 
 
 def test_cinco_magos_variante_bloqueada_alternativa_ladina_vale():

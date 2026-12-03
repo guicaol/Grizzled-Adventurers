@@ -86,7 +86,7 @@ def test_rivalidade_do_livro(mesa):
 
 def test_feed_registra_rolagens_e_escolhas(mesa):
     textos = [e["texto"] for e in mesa.est["eventos"]]
-    assert any("Rafael informou 3d8: 2, 4, 8" in t for t in textos)
+    assert any("Rafael anotou 3d8: 2, 4, 8" in t for t in textos)
     assert any(t.startswith("Bruno: Empunhei a Espada no Túmulo do Rei Morto (com Rafael, +4 SAB)") for t in textos)
 
 
@@ -132,6 +132,12 @@ def test_finalizacao_exige_escolhas_de_nivel(mesa):
         pend = m.fichas()[n]["pendencias_classe"]
         if pend["pericias"] or pend["taticas"]:
             m.exec(n, acao="definir_classe", subescolhas={"taticas": [], "armas_extra": [], "pericias": ["Escalada"] * pend["pericias"]})
+    with pytest.raises(ErroRegra) as e:  # falta o último passo: o nome dos personagens
+        m.exec(None, acao="finalizar")
+    assert "ainda não deu nome ao personagem" in e.value.mensagem
+    for n in ("Bruno", "Rafael", "Calvin"):
+        if not m.fichas()[n]["personagem_nomeado"]:
+            m.nomear(n, f"Herói de {n}")
     m.exec(None, acao="finalizar")
     assert m.est["estado"] == "finalizada"
 

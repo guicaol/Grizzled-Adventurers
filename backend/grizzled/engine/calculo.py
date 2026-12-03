@@ -288,7 +288,9 @@ def calcular_jogador(cont: Conteudo, est: dict, jogador: dict) -> dict[str, Any]
 
     return {
         "jogador_id": jid, "jogador": jogador["nome"], "assento": jogador["assento"],
-        "nome_personagem": corr.get("nome_personagem") or jogador.get("personagem") or jogador["nome"],
+        # nome do jogador e nome do personagem são coisas diferentes: sem nome, a ficha diz isso (nunca usa o do jogador)
+        "nome_personagem": corr.get("nome_personagem") or jogador.get("personagem") or f"Personagem de {jogador['nome']}",
+        "personagem_nomeado": bool(corr.get("nome_personagem") or jogador.get("personagem")),
         "classe": classe, "classe_nome": cont.classes[classe].nome if classe else None,
         "nivel": nivel, "xp": xp,
         "atributos": {k: {"valor": attrs[k], "mod": mods[k]} for k in ATRIBUTOS},
@@ -301,6 +303,7 @@ def calcular_jogador(cont: Conteudo, est: dict, jogador: dict) -> dict[str, Any]
         "magias": magias, "aliados": aliados, "notas": notas, "permissoes": permissoes,
         "historia": historia, "avisos": avisos, "pendencias_classe": pend,
         "correcoes": corr,
+        "dados": {t: [d["valor"] for d in est.get("dados", []) if d["jogador_id"] == jid and d["tipo"] == t] for t in ("d6", "d8")},
     }
 
 

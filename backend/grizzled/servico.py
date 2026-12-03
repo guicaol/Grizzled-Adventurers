@@ -54,7 +54,7 @@ class Servico:
     def _mesa(self, s: Session, codigo: str) -> Mesa:
         mesa = s.scalar(select(Mesa).where(Mesa.codigo == (codigo or "").upper()))
         if mesa is None:
-            raise ErroRegra("mesa_inexistente", "Mesa não encontrada (ou expirou).")
+            raise ErroRegra("mesa_inexistente", "Mesa não encontrada. Confira o código. Mesas são apagadas 6 horas depois da última atividade.")
         return mesa
 
     def existe(self, codigo: str) -> Optional[dict[str, Any]]:

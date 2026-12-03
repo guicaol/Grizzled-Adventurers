@@ -5,6 +5,7 @@ import { useMesa } from "./useMesa";
 import { Lobby } from "./Lobby";
 import { Mesa } from "./Mesa";
 import { Final } from "./Final";
+import { BotaoTema, Logo } from "./Tema";
 
 const rota = () => {
   const m = /^\/m\/([A-Za-z0-9]+)(\/mestre)?/.exec(location.pathname);
@@ -14,11 +15,13 @@ const rota = () => {
 async function api(url: string, corpo?: object) {
   const r = await fetch(url, { method: corpo ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: corpo ? JSON.stringify(corpo) : undefined });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j?.detail?.mensagem ?? "Não foi possível completar a operação.");
+  if (!r.ok) throw new Error(j?.detail?.mensagem ?? "Algo deu errado do nosso lado. Tente de novo em instantes.");
   return j;
 }
 
-export function App() {
+export function App() { return <><Interno /><BotaoTema /></>; }
+
+function Interno() {
   const [r, setR] = useState(rota());
   const [c, setC] = useState<Conteudo | null>(null);
   const [errC, setErrC] = useState("");
@@ -45,11 +48,11 @@ function Inicio({ ir }: { ir: (p: string) => void }) {
   };
   return (
     <main className="centro inicio">
-      <h1>Grizzled Adventurers</h1><p className="sub">Ficha conjunta — criem os personagens juntos, em volta da mesa.</p>
-      <div className="cartao"><h2>Sou o mestre</h2><button className="primario" onClick={criar}>Criar mesa</button></div>
-      <div className="cartao"><h2>Sou jogador</h2>
+      <h1 className="sr-only">Grizzled Adventurers</h1><Logo grande /><p className="sub">Ficha conjunta — criem os personagens juntos, em volta da mesa.</p>
+      <div className="cartao"><h2>Vou mestrar</h2><button className="primario" onClick={criar}>Criar mesa</button></div>
+      <div className="cartao"><h2>Vou jogar</h2>
         <label>Código da mesa<input value={codigo} onChange={e => setCodigo(e.target.value.toUpperCase())} maxLength={8} onKeyDown={e => e.key === "Enter" && entrar()} /></label>
-        <button onClick={entrar} disabled={!codigo.trim()}>Entrar com código</button></div>
+        <button onClick={entrar} disabled={!codigo.trim()}>Entrar na mesa</button></div>
       {msg && <p className="erro">{msg}</p>}
     </main>
   );
@@ -59,7 +62,7 @@ function Entrada({ codigo, mestre, c, ir }: { codigo: string; mestre: boolean; c
   const [cred, setCred] = useState<Credencial | null>(() => lembrar(codigo));
   const [nome, setNome] = useState("");
   const [msg, setMsg] = useState("");
-  if (mestre && !cred) return <main className="centro"><p className="erro">Este navegador não tem o acesso de mestre desta mesa. Use o link original.</p><button onClick={() => ir("/")}>Início</button></main>;
+  if (mestre && !cred) return <main className="centro"><p className="erro">Esta mesa foi criada em outro navegador. Abra-a no mesmo navegador em que você a criou.</p><button onClick={() => ir("/")}>Início</button></main>;
   if (!cred) {
     const entrar = async () => {
       try { const r = await api(`/api/mesas/${codigo}/jogadores`, { nome }); const k = { token: r.token, mestre: false, jogador_id: r.jogador_id }; guardar(codigo, k); setCred(k); }
@@ -67,7 +70,8 @@ function Entrada({ codigo, mestre, c, ir }: { codigo: string; mestre: boolean; c
     };
     return (
       <main className="centro"><div className="cartao"><h2>Mesa {codigo}</h2>
-        <label>Seu nome<input value={nome} maxLength={30} onChange={e => setNome(e.target.value)} onKeyDown={e => e.key === "Enter" && nome.trim() && entrar()} autoFocus /></label>
+        <label>Seu nome de jogador<input value={nome} maxLength={30} onChange={e => setNome(e.target.value)} onKeyDown={e => e.key === "Enter" && nome.trim() && entrar()} autoFocus /></label>
+        <p className="mini">O nome do personagem você escolhe no fim da criação.</p>
         <button className="primario" disabled={!nome.trim()} onClick={entrar}>Entrar na mesa</button>{msg && <p className="erro">{msg}</p>}</div></main>
     );
   }
@@ -78,10 +82,10 @@ function Sala({ codigo, cred, c, ir }: { codigo: string; cred: Credencial; c: Co
   const m = useMesa(codigo, cred.token);
   if (m.invalida) return <main className="centro"><p className="erro">{m.invalida}</p><button onClick={() => ir("/")}>Início</button></main>;
   const e = m.estado;
-  if (!e) return <main className="centro"><p>Conectando…</p></main>;
+  if (!e) return <main className="centro"><p>Conectando à mesa…</p></main>;
   return (
     <>
-      {!m.online && <div className="faixa">Reconectando…</div>}
+      {!m.online && <div className="faixa">Conexão perdida. Reconectando…</div>}
       {e.mesa.estado === "lobby" && <Lobby e={e} m={m} token={cred.token} />}
       {(e.mesa.estado === "esteira" || e.mesa.estado === "exclusivas") && <Mesa e={e} m={m} c={c} token={cred.token} />}
       {e.mesa.estado === "finalizada" && <Final e={e} token={cred.token} codigo={codigo} />}

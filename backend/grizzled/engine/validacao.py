@@ -39,6 +39,11 @@ def _e(codigo: str, msg: str) -> dict[str, str]:
     return {"codigo": codigo, "mensagem": msg}
 
 
+def _slots_necessarios(cont: Conteudo, est: dict, jid: int, ficha_id: str) -> int:
+    from .esteira import slots_necessarios  # import tardio: esteira importa este módulo
+    return slots_necessarios(cont, est, jid, ficha_id)
+
+
 def validar_escolha(cont: Conteudo, est: dict, jid: int, esc: dict[str, Any], completa: bool) -> list[dict[str, str]]:
     erros: list[dict[str, str]] = []
     if not cont.tem_ficha(esc["ficha_id"]) or esc["ficha_id"] == FICHA_CLASSE:
@@ -46,10 +51,10 @@ def validar_escolha(cont: Conteudo, est: dict, jid: int, esc: dict[str, Any], co
     ficha = cont.ficha(esc["ficha_id"])
     linha = ficha.linha(esc["linha_roll"])
     if linha is None:
-        return [_e("linha_invalida", "Linha inexistente nesta ficha.")]
+        return [_e("linha_invalida", "Essa opção não existe mais. Atualize a página.")]
     variante = next((v for v in linha.variants if v.id == esc["variante_id"]), None)
     if variante is None:
-        return [_e("variante_invalida", "Variante inexistente nesta linha.")]
+        return [_e("variante_invalida", "Essa opção não existe mais. Atualize a página.")]
     slot = esc.get("slot", 0)
     classe = classe_do_jogador(cont, est, jid)
     if ficha.apenas_magos and classe != "mago":
@@ -57,6 +62,8 @@ def validar_escolha(cont: Conteudo, est: dict, jid: int, esc: dict[str, Any], co
     perms = permissoes_do_jogador(cont, est, jid)
     if slot != 0 and not (ficha.id == "equipamento" and slot == 1 and "repeat_equipment" in perms):
         erros.append(_e("slot_invalido", "Você não tem direito a uma segunda escolha."))
+    elif slot == 1 and _slots_necessarios(cont, est, jid, ficha.id) < 2:
+        erros.append(_e("slot_invalido", "Não sobram pacotes suficientes para uma segunda escolha."))
 
     # dado
     if ficha.dado != "nenhum":
@@ -65,7 +72,7 @@ def validar_escolha(cont: Conteudo, est: dict, jid: int, esc: dict[str, Any], co
             lib = [l for l in est.get("liberacoes", []) if l["jogador_id"] == jid and l["ficha_id"] == ficha.id
                    and (not l.get("usada") or l.get("escolha_id") == esc.get("id"))]
             if not lib:
-                erros.append(_e("sem_dado", "Escolha um dado livre ou peça uma escolha livre ao mestre."))
+                erros.append(_e("sem_dado", "Você não tem dado com esse valor. Escolha outra opção ou peça ao mestre para liberar uma escolha livre."))
         else:
             d = next((d for d in est.get("dados", []) if d["id"] == dado_id and d["jogador_id"] == jid), None)
             if d is None:
@@ -74,20 +81,17 @@ def validar_escolha(cont: Conteudo, est: dict, jid: int, esc: dict[str, Any], co
                 if d["tipo"] != ficha.dado:
                     erros.append(_e("dado_tipo", f"Esta ficha usa {ficha.dado}."))
                 if d.get("gasto_em") not in (None, esc.get("id")):
-                    erros.append(_e("dado_gasto", "Esse dado já foi gasto."))
+                    erros.append(_e("dado_gasto", "Você já usou esse dado em outra ficha."))
                 if d["valor"] != linha.roll:
-                    erros.append(_e("dado_valor", f"O dado marca {d['valor']}, mas a linha é {linha.roll}."))
+                    erros.append(_e("dado_valor", f"O dado marca {d['valor']}, mas essa é a opção {linha.roll}."))
 
     # exclusividade
     if ficha.exclusiva:
-        livre = ficha.id == "equipamento" and slot == 1 and "repeat_equipment" in perms
-        if not livre:
-            for o in est["escolhas"]:
-                # a escolha extra de Fortuna e Exílio (slot 1) repete pacote e não bloqueia ninguém
-                if (o["ficha_id"] == ficha.id and o["linha_roll"] == linha.roll and o["jogador_id"] != jid
-                        and o["id"] != esc.get("id") and o.get("slot", 0) == 0):
-                    erros.append(_e("ja_pega", "Outro jogador já pegou esta opção."))
-                    break
+        # ficha única compartilhada: cada opção só pode ser pega uma vez (inclusive o 2º pacote de quem tem direito a dois)
+        for o in est["escolhas"]:
+            if o["ficha_id"] == ficha.id and o["linha_roll"] == linha.roll and o["id"] != esc.get("id"):
+                erros.append(_e("ja_pega", "Outro jogador já pegou essa opção. Escolha outra."))
+                break
 
     motivo = variante_bloqueada(cont, est, jid, ficha.id, linha.roll, variante.id)
     if motivo:
@@ -114,6 +118,10 @@ def validar_escolha(cont: Conteudo, est: dict, jid: int, esc: dict[str, Any], co
     return erros
 
 
+def _qtd(n: int, um: str, varios: str) -> str:
+    return f"{n} {um if n == 1 else varios}"
+
+
 def validar_escolha_classe(cont: Conteudo, est: dict, jid: int, sub: dict[str, Any], nivel: int, classe: Optional[str]) -> list[dict[str, str]]:
     """Escolhas de nível (táticas do guerreiro, perícias do ladino)."""
     erros: list[dict[str, str]] = []
@@ -128,14 +136,14 @@ def validar_escolha_classe(cont: Conteudo, est: dict, jid: int, sub: dict[str, A
     armas = sub.get("armas_extra", [])
     pericias = sub.get("pericias", [])
     if not (isinstance(taticas, list) and isinstance(armas, list) and isinstance(pericias, list)):
-        return [_e("formato", "Formato inválido.")]
+        return [_e("formato", "Não deu para salvar a escolha. Atualize a página e tente de novo.")]
     need = pendencias_de_classe(cont, classe, nivel, base + [t for t in taticas if isinstance(t, str)])
     if len(taticas) != need["taticas"] or any(t not in cont.taticas for t in taticas):
-        erros.append(_e("taticas", f"Escolha {need['taticas']} tática(s)."))
+        erros.append(_e("taticas", f"Escolha {_qtd(need['taticas'], 'tática', 'táticas')}."))
     if len(armas) != need["armas_extra"] or any(a not in cont.armas for a in armas):
-        erros.append(_e("armas_extra", f"Escolha {need['armas_extra']} arma(s) de especialização extra."))
+        erros.append(_e("armas_extra", f"Escolha {_qtd(need['armas_extra'], 'arma', 'armas')} de especialização extra."))
     if len(pericias) != need["pericias"] or any(not str(p).strip() for p in pericias):
-        erros.append(_e("pericias", f"Informe {need['pericias']} perícia(s) (nova ou a melhorar em +2)."))
+        erros.append(_e("pericias", f"Informe {_qtd(need['pericias'], 'perícia', 'perícias')} (nova ou uma que já tem, melhorada em +2)."))
     return erros
 
 
