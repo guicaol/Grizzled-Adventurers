@@ -19,6 +19,7 @@ def montar_snapshot(cont: Conteudo, est: dict, voce: dict[str, Any]) -> dict[str
         jogadores.append({
             "id": jid, "nome": j["nome"], "assento": j["assento"], "conectado": bool(j.get("conectado")),
             "personagem": fichas[jid]["nome_personagem"],
+            "personagem_nomeado": fichas[jid]["personagem_nomeado"],
             "classe": fichas[jid]["classe"],
             "dados": [{"id": d["id"], "tipo": d["tipo"], "valor": d["valor"], "origem": d["origem"], "gasto_em": d["gasto_em"]}
                       for d in est["dados"] if d["jogador_id"] == jid],
@@ -36,7 +37,7 @@ def montar_snapshot(cont: Conteudo, est: dict, voce: dict[str, Any]) -> dict[str
                     bloqueios.append({"ficha_id": pa.id, "roll": l.roll, "variante_id": v.id, "motivo": motivo})
     ocupadas: dict[str, dict[int, int]] = {}
     for e in est["escolhas"]:
-        if e["ficha_id"] != FICHA_CLASSE and cont.tem_ficha(e["ficha_id"]) and cont.ficha(e["ficha_id"]).exclusiva and e.get("slot", 0) == 0:
+        if e["ficha_id"] != FICHA_CLASSE and cont.tem_ficha(e["ficha_id"]) and cont.ficha(e["ficha_id"]).exclusiva:
             ocupadas.setdefault(e["ficha_id"], {})[e["linha_roll"]] = e["jogador_id"]
     snap: dict[str, Any] = {
         "mesa": {"codigo": est["codigo"], "estado": est["estado"]},

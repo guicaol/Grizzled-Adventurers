@@ -1,41 +1,63 @@
-@page { size: A4; margin: 11mm 12mm; }
+/* Ficha de personagem — A4 paisagem, no padrão da folha oficial (tons de terra, molduras e linhas à mão). */
+@page { size: A4 landscape; margin: 7mm 8mm; }
+:root { --linha:#6d6046; --claro:#a99b7a; --suave:#d8d1bf; --tinta:#2a2417; --mut:#6f6550; --aviso:#a6361f; }
 * { box-sizing: border-box; }
-body { font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif; font-size: 10pt; line-height: 1.22; color: #1d1a16; margin: 0; }
-.pagina { page-break-after: always; break-after: page; }
+body { font-family: Georgia, "Liberation Serif", "DejaVu Serif", serif; font-size: 8.2pt; line-height: 1.22; color: var(--tinta); margin: 0; }
+.pagina { display: table; width: 100%; table-layout: fixed; page-break-after: always; break-after: page; }
 .pagina:last-child { page-break-after: auto; break-after: auto; }
-h1, h2, h3 { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; margin: 0; }
-.cab { border-bottom: 2.2pt solid #4a3b22; padding-bottom: 3mm; margin-bottom: 3mm; display: flex; justify-content: space-between; align-items: flex-end; }
-.cab h1 { font-size: 20pt; letter-spacing: .3pt; color: #2d2415; }
-.cab .sub { font-size: 10.5pt; color: #4a3b22; margin-top: 1mm; }
-.cab .xp { text-align: right; font-size: 10pt; }
-.cab .xp b { font-size: 13pt; }
-.caixa { border: 0.9pt solid #6b5a3a; border-radius: 1.6mm; padding: 1.6mm 2.4mm; background: #faf6ec; }
-h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: .8pt; color: #4a3b22; border-bottom: .6pt solid #b9a77f; margin-bottom: 1.4mm; padding-bottom: .4mm; }
-.linha { display: flex; gap: 2.4mm; margin-bottom: 2.4mm; }
-.atr { flex: 6 6 0; display: flex; gap: 1.6mm; }
-.atr .a { flex: 1; text-align: center; border: .9pt solid #6b5a3a; border-radius: 1.6mm; background: #faf6ec; padding: 1mm 0 1.2mm; }
-.atr .a .n { font-family: "Liberation Sans", Arial, sans-serif; font-size: 6.4pt; letter-spacing: -.1pt; text-transform: uppercase; color: #4a3b22; }
-.atr .a .v { font-size: 15pt; font-weight: bold; line-height: 1.1; }
-.atr .a .m { font-size: 9.5pt; color: #4a3b22; }
-.atr .a.aviso { border-color: #a6361f; }
-.lado { flex: 4 4 0; font-size: 9.2pt; }
-.lado div { display: flex; justify-content: space-between; border-bottom: .4pt dotted #b9a77f; padding: .2mm 0; }
-.combate { display: flex; gap: 1.6mm; margin-bottom: 2.4mm; }
-.combate .c { flex: 1; text-align: center; border: .9pt solid #6b5a3a; border-radius: 1.6mm; background: #faf6ec; padding: 1mm 0; }
-.combate .c .n { font-family: "Liberation Sans", Arial, sans-serif; font-size: 7pt; text-transform: uppercase; color: #4a3b22; }
-.combate .c .v { font-size: 14pt; font-weight: bold; line-height: 1.1; }
-.combate .c.sv .v { font-size: 12pt; }
-table.armas { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
-table.armas th { text-align: left; font-family: "Liberation Sans", Arial, sans-serif; font-size: 7.4pt; text-transform: uppercase; color: #4a3b22; border-bottom: .6pt solid #b9a77f; }
-table.armas td { padding: .5mm 0; border-bottom: .4pt dotted #b9a77f; }
-.cols { display: flex; gap: 3mm; margin: 2.4mm 0; }
-.cols > div { flex: 1; }
-ul { margin: 0; padding-left: 4mm; }
-li { margin-bottom: .5mm; }
-.vazio { color: #8a7c5e; font-style: italic; }
-.historia .sec { margin-bottom: 1.5mm; break-inside: avoid; }
-.historia .sec b { font-family: "Liberation Sans", Arial, sans-serif; font-size: 9.2pt; }
-.historia .sec .com { color: #4a3b22; font-style: italic; }
-.historia .sec p { margin: .3mm 0 0; }
-.historia .sec .resp { margin-left: 2.5mm; }
-.notas { margin-top: 2mm; }
+.metade, .divisor { display: table-cell; vertical-align: top; } .metade { width: calc(50% - 4.5mm); }
+.divisor { width: 9mm; background: linear-gradient(90deg, transparent 3.6mm, var(--linha) 3.6mm, var(--linha) 4.1mm, transparent 4.1mm); }
+ul { margin: 0; padding-left: 3.6mm; } li { margin-bottom: .4mm; }
+.vazio { color: var(--claro); } .legenda, .rot, .sec, .campo span, .titulo span, .salv span, .forma span { font-variant: small-caps; letter-spacing: .5pt; color: var(--linha); }
+.sec { font-size: 9.6pt; margin: 3mm 0 .8mm; } .sec.centro { text-align: center; }
+.regua { height: 1.6pt; margin: 1.6mm 0 2.6mm; background: linear-gradient(90deg, transparent, var(--linha) 3%, var(--linha) 97%, transparent); }
+.regua.fina { height: .9pt; margin: 2.4mm 0 1mm; }
+.inline { margin: 0 0 .6mm; }
+.moldura { border: 1.5pt solid var(--linha); border-radius: 1mm; position: relative; background: #fff; }
+.moldura::after { content: ""; position: absolute; inset: .7mm; border: .5pt solid var(--claro); border-radius: .6mm; }
+.aviso { color: var(--aviso); border-color: var(--aviso); }
+
+/* —— esquerda —— */
+.legenda { text-align: center; font-style: italic; font-variant: normal; letter-spacing: 0; margin: 1mm 0 1.6mm; color: var(--mut); }
+.dados { display: flex; gap: 1.8mm; margin-bottom: 3mm; }
+.dado { flex: 1; height: 17mm; display: flex; align-items: center; justify-content: center; }
+.dado .ico { position: absolute; left: 50%; top: 50%; width: 11mm; height: 11mm; margin: -5.5mm 0 0 -5.5mm; }
+.dado b { position: relative; font-size: 17pt; font-weight: normal; }
+.corpo { display: flex; gap: 4mm; }
+.etapas { flex: 1.45 1 0; } .atrs { flex: 1 1 0; }
+.etapa { margin-bottom: 2.6mm; break-inside: avoid; }
+.titulo { display: flex; align-items: center; gap: 1.6mm; border-bottom: .8pt solid var(--claro); padding-bottom: .3mm; }
+.titulo .ico { width: 5.4mm; height: 5.4mm; }
+.titulo span { font-size: 12pt; letter-spacing: .8pt; }
+.escolha { margin-top: .8mm; } .escolha .com { color: var(--mut); font-style: italic; }
+.texto { margin: .6mm 0 0; font-size: 6.7pt; color: var(--mut); font-style: italic; }
+.resp { margin: .6mm 0 0 2mm; font-size: 7.4pt; border-left: .8pt solid var(--claro); padding-left: 1.6mm; } .resp i { color: var(--mut); }
+.atr-linha { display: flex; align-items: baseline; gap: 1.4mm; margin: 0 0 3.1mm; }
+.atr-linha .rot { flex: 1; font-size: 9.2pt; } .atr-linha .base { color: var(--mut); } .atr-linha .fin { font-size: 12pt; font-weight: normal; min-width: 6mm; text-align: right; }
+.xp { font-size: 12pt; margin-bottom: 1mm; }
+
+/* —— direita —— */
+.cab { display: flex; gap: 5mm; } .cab > div { flex: 1; }
+.campo { display: flex; align-items: baseline; gap: 1.6mm; border-bottom: .5pt solid var(--suave); margin-bottom: 1.2mm; min-height: 4.6mm; }
+.campo span { font-size: 9.2pt; white-space: nowrap; } .campo b { font-weight: normal; font-size: 10pt; }
+.duas { display: table; width: 100%; table-layout: fixed; }
+.colA, .vert, .colB { display: table-cell; vertical-align: top; } .colA { width: 48%; } .vert { width: 7mm; background: linear-gradient(90deg, transparent 3mm, var(--linha) 3mm, var(--linha) 3.5mm, transparent 3.5mm); } .colB { position: relative; font-size: 7.9pt; }
+.linha-atr { display: flex; align-items: center; gap: 2mm; margin-bottom: 1.5mm; }
+.linha-atr .rot { width: 20mm; text-align: right; font-size: 8.8pt; }
+.caixa { width: 10mm; height: 10mm; display: flex; align-items: center; justify-content: center; font-size: 13pt; }
+.cap { flex: 1; font-size: 5.8pt; line-height: 1.15; color: var(--mut); } .cap b { display: block; font-size: 8.4pt; color: var(--tinta); font-weight: normal; }
+.circulos { display: flex; justify-content: space-between; gap: 0; }
+.salv { flex: 1; text-align: center; } .salv .anel { width: 9.4mm; height: 9.4mm; margin: 1mm auto 1.2mm; border: 1.4pt solid var(--linha); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 .8mm #fff, 0 0 0 1.1mm var(--claro); } .salv b { font-weight: normal; font-size: 10pt; } .salv span { font-size: 6.3pt; letter-spacing: 0; }
+.arma { display: flex; align-items: baseline; gap: 2mm; border-bottom: .8pt solid var(--claro); margin-top: 2mm; min-height: 4.4mm; }
+.arma .nome { flex: 1; } .arma .n { font-size: 6.6pt; color: var(--mut); white-space: nowrap; } .arma .n b { font-size: 9pt; color: var(--tinta); font-weight: normal; }
+.formas { display: flex; justify-content: space-between; text-align: center; gap: 1mm; }
+.forma { flex: 1; position: relative; } .forma svg { width: 15mm; height: 17mm; } .forma b { position: absolute; left: 0; right: 0; top: 4.6mm; font-size: 13pt; font-weight: normal; } .forma span { display: block; font-size: 7.4pt; line-height: 1.05; }
+.logo { display: block; width: 52mm; margin: 7mm auto 0; }
+
+/* modo compacto: só entra quando a ficha não cabe numa página (muitas magias, notas ou itens) */
+.compacto { font-size: 7.6pt; line-height: 1.15; }
+.compacto .colB { font-size: 7.2pt; } .compacto li { margin-bottom: 0; } .compacto .sec { margin-top: 2mm; font-size: 8.8pt; }
+.compacto .linha-atr { margin-bottom: .9mm; } .compacto .caixa { width: 9mm; height: 9mm; font-size: 12pt; }
+.compacto .arma { margin-top: 1.4mm; } .compacto .logo { width: 44mm; margin-top: 3mm; }
+.compacto .etapa { margin-bottom: 1.6mm; } .compacto .campo { margin-bottom: .8mm; min-height: 4mm; }
+.compacto .regua { margin: 1mm 0 1.6mm; }

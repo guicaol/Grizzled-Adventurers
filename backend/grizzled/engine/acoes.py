@@ -31,7 +31,8 @@ def _jogador(est: dict, ator: dict) -> dict:
 
 def _exige_estado(est: dict, *estados: str) -> None:
     if est["estado"] not in estados:
-        raise ErroRegra("estado_invalido", f"Ação indisponível com a mesa em “{est['estado']}”.")
+        fase = {"lobby": "Preparação", "esteira": "Criação", "exclusivas": "Equipamento", "finalizada": "Finalizada"}.get(est["estado"], est["estado"])
+        raise ErroRegra("estado_invalido", f"Isso não pode ser feito agora: a mesa está na fase de {fase}.")
 
 
 def _erros_para_regra(erros: list[dict[str, str]]) -> ErroRegra:
@@ -54,10 +55,11 @@ def adicionar_jogador(est: dict, nome: str) -> dict:
     if not nome:
         raise ErroRegra("nome_invalido", "Digite um nome.")
     if len(est["jogadores"]) >= MAX_JOGADORES:
-        raise ErroRegra("mesa_cheia", "A mesa já tem 6 jogadores.")
+        raise ErroRegra("mesa_cheia", "A mesa está cheia: o limite é de 6 jogadores.")
     if any(j["nome"].lower() == nome.lower() for j in est["jogadores"]):
         raise ErroRegra("nome_repetido", "Já existe um jogador com esse nome.")
-    j = {"id": est["_ids"]("jogadores"), "nome": nome, "assento": len(est["jogadores"]), "personagem": None, "conectado": False}
+    livres = [a for a in range(MAX_JOGADORES) if all(x["assento"] != a for x in est["jogadores"])]
+    j = {"id": est["_ids"]("jogadores"), "nome": nome, "assento": livres[0], "personagem": None, "conectado": False}
     est["jogadores"].append(j)
     registrar(est, "entrada", f"{nome} entrou na mesa", j["id"])
     return j
@@ -73,14 +75,15 @@ def _novos_dados(est: dict, jid: int, d8: list[int], d6: list[int], origem: str)
 def rolar_dados(est: dict, ator: dict) -> None:
     j = _jogador(est, ator)
     _exige_estado(est, "lobby")
-    if any(d["jogador_id"] == j["id"] for d in est["dados"]):
-        raise ErroRegra("ja_tem_dados", "Você já tem seus dados.")
+    # rolar de novo é permitido na preparação; o histórico mostra a troca para o mestre
+    de_novo = any(d["jogador_id"] == j["id"] for d in est["dados"])
     rng = est["_rng"]
     d8 = [rng.randint(1, 8) for _ in range(3)]
     d6 = [rng.randint(1, 6) for _ in range(3)]
     _novos_dados(est, j["id"], d8, d6, "digital")
-    registrar(est, "dados", f"{j['nome']} rolou 3d8: {', '.join(map(str, d8))} (digital)", j["id"])
-    registrar(est, "dados", f"{j['nome']} rolou 3d6: {', '.join(map(str, d6))} (digital)", j["id"])
+    verbo = "rolou de novo" if de_novo else "rolou"
+    registrar(est, "dados", f"{j['nome']} {verbo} 3d8: {', '.join(map(str, d8))} (digital)", j["id"])
+    registrar(est, "dados", f"{j['nome']} {verbo} 3d6: {', '.join(map(str, d6))} (digital)", j["id"])
 
 
 def informar_dados(est: dict, ator: dict, d8: Any, d6: Any) -> None:
@@ -90,10 +93,15 @@ def informar_dados(est: dict, ator: dict, d8: Any, d6: Any) -> None:
         return isinstance(v, list) and len(v) == 3 and all(isinstance(x, int) and not isinstance(x, bool) and 1 <= x <= mx for x in v)
     if not ok(d8, 8) or not ok(d6, 6):
         raise ErroRegra("dados_invalidos", "Informe 3 valores de d8 (1 a 8) e 3 de d6 (1 a 6).")
-    if any(d["jogador_id"] == j["id"] and d["origem"] == "digital" for d in est["dados"]):
-        raise ErroRegra("ja_tem_dados", "Seus dados digitais já foram rolados.")
+    antes = [d for d in est["dados"] if d["jogador_id"] == j["id"]]
     _novos_dados(est, j["id"], d8, d6, "fisica")
-    registrar(est, "dados", f"{j['nome']} informou 3d8: {', '.join(map(str, d8))} e 3d6: {', '.join(map(str, d6))} (física)", j["id"])
+    if antes:  # edição: deixa claro no histórico o que mudou e de onde vinham os dados
+        velhos = lambda t: ", ".join(str(d["valor"]) for d in antes if d["tipo"] == t)
+        origem = "do app" if any(d["origem"] == "digital" for d in antes) else "anotados"
+        registrar(est, "dados", f"{j['nome']} editou os dados ({origem}): 3d8 {velhos('d8')} → {', '.join(map(str, d8))}; "
+                                f"3d6 {velhos('d6')} → {', '.join(map(str, d6))}", j["id"])
+    else:
+        registrar(est, "dados", f"{j['nome']} anotou 3d8: {', '.join(map(str, d8))} e 3d6: {', '.join(map(str, d6))} (dados físicos)", j["id"])
 
 
 def definir_personagem(est: dict, ator: dict, nome: str) -> None:
@@ -112,6 +120,28 @@ def definir_assentos(est: dict, ator: dict, ordem: Any) -> None:
     for i, jid in enumerate(ordem):
         jogador_por_id(est, jid)["assento"] = i
     registrar(est, "assentos", "O mestre definiu os assentos: " + ", ".join(jogador_por_id(est, i)["nome"] for i in ordem))
+
+
+def escolher_assento(est: dict, ator: dict, assento: Any, jogador_id: Any = None) -> None:
+    """O jogador escolhe onde sentar (0 a 5, sentido horário). O mestre pode mover qualquer jogador (e troca se o lugar estiver ocupado)."""
+    _exige_estado(est, "lobby")
+    if ator.get("papel") == "mestre":
+        if not isinstance(jogador_id, int) or isinstance(jogador_id, bool):
+            raise ErroRegra("assento_invalido", "Escolha o jogador a mover.")
+        j = jogador_por_id(est, jogador_id)
+    else:
+        j = _jogador(est, ator)
+    if not isinstance(assento, int) or isinstance(assento, bool) or not 0 <= assento < MAX_JOGADORES:
+        raise ErroRegra("assento_invalido", f"O assento deve ser de 0 a {MAX_JOGADORES - 1}.")
+    if j["assento"] == assento:
+        return
+    ocupante = next((x for x in est["jogadores"] if x["assento"] == assento), None)
+    if ocupante is not None:
+        if ator.get("papel") != "mestre":
+            raise ErroRegra("assento_ocupado", f"Esse lugar já é de {ocupante['nome']}.")
+        ocupante["assento"] = j["assento"]  # o mestre troca os dois de lugar
+    j["assento"] = assento
+    registrar(est, "assentos", f"{j['nome']} sentou no lugar {assento + 1}", j["id"])
 
 
 def iniciar(cont: Conteudo, est: dict, ator: dict) -> None:
@@ -146,16 +176,16 @@ def escolher(cont: Conteudo, est: dict, ator: dict, msg: dict) -> None:
         raise ErroRegra("ficha_invalida", "Ficha inexistente.")
     slot = msg.get("slot", 0)
     if slot not in (0, 1):
-        raise ErroRegra("slot_invalido", "Slot inválido.")
+        raise ErroRegra("slot_invalido", "Você só tem direito a um pacote.")
     existente = _achar_escolha(est, jid, fid, slot)
     if existente and existente.get("confirmada"):
         raise ErroRegra("ja_confirmada", "Esta escolha já foi confirmada; peça ao mestre para reabri-la.")
     na_mao = ficha_na_mao(cont, est, jid) == fid
     if not na_mao and not (existente and existente.get("reaberta")):
-        raise ErroRegra("sem_ficha", "Esta ficha não está na sua mão.")
+        raise ErroRegra("sem_ficha", "Essa ficha não está com você agora.")
     sub = msg.get("subescolhas") or {}
     if not isinstance(sub, dict):
-        raise ErroRegra("formato", "Subescolhas inválidas.")
+        raise ErroRegra("formato", "Não deu para salvar a escolha. Atualize a página e tente de novo.")
     cand = {
         "id": existente["id"] if existente else est["_ids"]("escolhas"),
         "jogador_id": jid, "ficha_id": fid, "linha_roll": msg.get("roll"), "variante_id": msg.get("variante_id"),
@@ -217,15 +247,15 @@ def confirmar(cont: Conteudo, est: dict, ator: dict, ficha_id: str) -> None:
     pendentes = [e for e in est["escolhas"] if e["jogador_id"] == jid and e["ficha_id"] == ficha_id and not e.get("confirmada")]
     reaberta = bool(pendentes) and all(e.get("reaberta") for e in pendentes)
     if not na_mao and not reaberta:
-        raise ErroRegra("sem_ficha", "Esta ficha não está na sua mão.")
+        raise ErroRegra("sem_ficha", "Essa ficha não está com você agora.")
     necessarios = slots_necessarios(cont, est, jid, ficha_id) if na_mao and not reaberta else 1
     slots_ok = {e.get("slot", 0) for e in est["escolhas"] if e["jogador_id"] == jid and e["ficha_id"] == ficha_id}
     faltam = [s for s in range(necessarios) if s not in slots_ok]
     if faltam and not reaberta:
-        raise ErroRegra("sem_escolha", "Escolha uma linha antes de dar o OK." if necessarios == 1 else "Faça as duas escolhas de equipamento antes do OK.")
+        raise ErroRegra("sem_escolha", "Escolha uma opção antes de confirmar." if necessarios == 1 else "Faça as duas escolhas de equipamento antes de confirmar.")
     alvo = [e for e in est["escolhas"] if e["jogador_id"] == jid and e["ficha_id"] == ficha_id]
     if not alvo:
-        raise ErroRegra("sem_escolha", "Escolha uma linha antes de dar o OK.")
+        raise ErroRegra("sem_escolha", "Escolha uma opção antes de confirmar.")
     todos_erros: list[dict[str, str]] = []
     for e in alvo:
         if not e.get("confirmada"):
@@ -261,7 +291,7 @@ def definir_classe(cont: Conteudo, est: dict, ator: dict, sub: Any) -> None:
     j = _jogador(est, ator)
     _exige_estado(est, "exclusivas")
     if not isinstance(sub, dict):
-        raise ErroRegra("formato", "Formato inválido.")
+        raise ErroRegra("formato", "Não deu para salvar a escolha. Atualize a página e tente de novo.")
     f = calcular_jogador(cont, est, j)
     erros = validar_escolha_classe(cont, est, j["id"], sub, f["nivel"] or 1, f["classe"])
     if erros:
@@ -369,6 +399,8 @@ def executar(cont: Conteudo, est: dict, ator: dict, msg: dict) -> None:
         confirmar(cont, est, ator, msg.get("ficha_id"))
     elif acao == "definir_classe":
         definir_classe(cont, est, ator, msg.get("subescolhas"))
+    elif acao == "escolher_assento":
+        escolher_assento(est, ator, msg.get("assento"), msg.get("jogador_id"))
     elif acao == "definir_assentos":
         definir_assentos(est, ator, msg.get("jogadores"))
     elif acao == "iniciar":
@@ -384,4 +416,4 @@ def executar(cont: Conteudo, est: dict, ator: dict, msg: dict) -> None:
     elif acao == "finalizar":
         finalizar(cont, est, ator)
     else:
-        raise ErroRegra("acao_desconhecida", f"Ação desconhecida: {acao}")
+        raise ErroRegra("acao_desconhecida", "Não deu para salvar a escolha. Atualize a página e tente de novo.")

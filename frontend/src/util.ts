@@ -1,7 +1,7 @@
 import type { Conteudo, Efeito } from "./types";
 
 export const NOMES_ATR: Record<string, string> = { FOR: "Força", DES: "Destreza", CON: "Constituição", INT: "Inteligência", SAB: "Sabedoria", CAR: "Carisma" };
-export const ESTADOS: Record<string, string> = { lobby: "Lobby", esteira: "Esteira", exclusivas: "Equipamento e Para Magos", finalizada: "Finalizada" };
+export const ESTADOS: Record<string, string> = { lobby: "Preparação", esteira: "Criação", exclusivas: "Equipamento", finalizada: "Finalizada" };
 const sinal = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 export { sinal };
 
@@ -20,7 +20,7 @@ export function rotuloEfeito(e: Efeito): string {
     case "note": return String(e.value);
     case "permission": return "Pode repetir um pacote de equipamento";
     case "group": return e.label;
-    case "free_text": case "choose_weapon": case "choose_armor": case "choose": return e.label ?? "";
+    case "free_text": case "choose_weapon": case "choose_armor": case "choose_spell": case "choose": return e.label ?? "";
     case "spells": return `Guia ${e.guia}`;
     case "equipment_package": return e.nome;
     default: return e.type;
@@ -30,7 +30,7 @@ export function rotuloEfeito(e: Efeito): string {
 export function resumo(efeitos: Efeito[]): string {
   return efeitos.filter(e => !["class"].includes(e.type) || true).map(e => {
     if (e.type === "choose") return e.label ? `${e.label}…` : "escolha…";
-    if (["free_text", "choose_weapon", "choose_armor"].includes(e.type)) return `${e.label ?? ""}…`;
+    if (["free_text", "choose_weapon", "choose_armor", "choose_spell"].includes(e.type)) return `${e.label ?? ""}…`;
     return rotuloEfeito(e);
   }).filter(Boolean).join(", ");
 }
@@ -43,11 +43,37 @@ export function faltando(efeitos: Efeito[], sub: Record<string, any>, out: strin
       if (!Array.isArray(sel) || sel.length !== e.count) { out.push(e.id!); continue; }
       faltando(sel.map((i: number) => e.options[i]).filter(Boolean), sub, out);
     } else if (e.type === "group") faltando(e.effects, sub, out);
-    else if (e.type === "free_text") { if (!String(sub[e.id!] ?? "").trim()) out.push(e.id!); }
+    else if (e.type === "free_text" || e.type === "choose_spell") { if (!String(sub[e.id!] ?? "").trim()) out.push(e.id!); }
     else if (e.type === "choose_weapon") { const s = sub[e.id!]; if (!Array.isArray(s) || s.length < (e.min ?? 1) || s.length > (e.max ?? 1)) out.push(e.id!); }
-    else if (e.type === "choose_armor") { const s = sub[e.id!]; if (!s || !("armadura" in s) || !("escudo" in s)) out.push(e.id!); }
+    else if (e.type === "choose_armor") { const s = sub[e.id!]; if (!s || s.armadura === undefined || s.escudo === undefined) out.push(e.id!); }
   }
   return out;
+}
+
+/** Marca "Outra… (digitar)" nas listas de perícia. */
+export const OUTRA = "__outra__";
+
+/** Todas as perícias citadas nas fichas do livro, sem repetir (a lista é sugestão: o jogador pode digitar outra). */
+export const listarPericias = (c: unknown): string[] => {
+  const r = new Set<string>();
+  const ir = (o: unknown): void => {
+    if (Array.isArray(o)) o.forEach(ir);
+    else if (o && typeof o === "object") {
+      const x = o as Record<string, unknown>;
+      if (x.type === "skill" && typeof x.value === "string") r.add(x.value);
+      Object.values(x).forEach(ir);
+    }
+  };
+  ir(c);
+  return [...r].sort((a, b) => a.localeCompare(b, "pt"));
+};
+
+/** Feitiços ("feitico") ou rituais ("ritual") de todos os guias de magia do livro, sem repetir. */
+export function listarMagias(c: Conteudo, tipo: "feitico" | "ritual"): string[] {
+  const chave = tipo === "feitico" ? "spells" : "rituals", r = new Set<string>();
+  for (const f of c.fichas) for (const l of f.linhas) for (const v of l.variants) for (const e of v.effects)
+    if (e.type === "spells") (e[chave] ?? []).forEach((n: string) => r.add(n));
+  return [...r].sort((a, b) => a.localeCompare(b, "pt"));
 }
 
 export function armasFiltradas(c: Conteudo, filtro: string) {

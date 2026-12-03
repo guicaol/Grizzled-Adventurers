@@ -1554,9 +1554,14 @@
              "magic": true
             },
             {
-             "type": "free_text",
-             "label": "Feitiço e ritual do tomo",
-             "as": "note"
+             "type": "choose_spell",
+             "kind": "feitico",
+             "label": "Feitiço do tomo"
+            },
+            {
+             "type": "choose_spell",
+             "kind": "ritual",
+             "label": "Ritual do tomo"
             }
            ]
           },

@@ -30,6 +30,9 @@ class MesaTeste:
     def exec(self, nome: Optional[str], **msg: Any) -> None:
         acoes.executar(self.cont, self.est, MESTRE if nome is None else self.ator(nome), msg)
 
+    def nomear(self, nome: str, personagem: str) -> None:
+        acoes.executar(self.cont, self.est, self.ator(nome), {"acao": "definir_personagem", "nome": personagem})
+
     def dados(self, nome: str, d8: list[int], d6: list[int]) -> None:
         self.exec(nome, acao="informar_dados", d8=d8, d6=d6)
 
@@ -153,3 +156,7 @@ class MesaTeste:
                 taticas = [t for t in ("Grande Golpe", "Ligeiro", "Resiliência", "Lutador Defensivo")][:p["taticas"]]
                 self.exec(n, acao="definir_classe", subescolhas={"taticas": taticas, "armas_extra": ["espada_longa"] * p["armas_extra"],
                                                                   "pericias": ["Escalada"] * p["pericias"]})
+        # último passo: dar nome ao personagem (diferente do nome do jogador)
+        for n in self.ids:
+            if not self.fichas()[n]["personagem_nomeado"]:
+                self.nomear(n, f"Herói de {n}")

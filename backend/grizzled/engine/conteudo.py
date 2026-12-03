@@ -14,9 +14,9 @@ TIPOS_EFEITO = {
     "attr", "xp", "class", "skill", "skill_mod", "tactic", "save_bonus", "allies", "item",
     "luck", "note", "equipment_package", "spells", "permission",
     # estruturais / de entrada
-    "choose", "free_text", "group", "choose_weapon", "choose_armor", "weapon",
+    "choose", "free_text", "group", "choose_weapon", "choose_armor", "choose_spell", "weapon",
 }
-TIPOS_COM_ENTRADA = {"choose", "free_text", "choose_weapon", "choose_armor"}
+TIPOS_COM_ENTRADA = {"choose", "free_text", "choose_weapon", "choose_armor", "choose_spell"}
 ATRIBUTOS = ["FOR", "DES", "CON", "INT", "SAB", "CAR"]
 
 CAMINHO_PADRAO = Path(__file__).resolve().parents[2] / "content" / "grizzled.json"
@@ -159,6 +159,18 @@ class Conteudo(BaseModel):
             if f.id == ficha_id:
                 return f
         raise KeyError(ficha_id)
+
+    def lista_magias(self, tipo: str) -> list[str]:
+        """Feitiços ("feitico") ou rituais ("ritual") de todos os guias de magia, sem repetir, em ordem alfabética."""
+        chave = {"feitico": "spells", "ritual": "rituals"}[tipo]
+        achados: set[str] = set()
+        for f in self.fichas:
+            for l in f.linhas:
+                for v in l.variants:
+                    for e in v.effects:
+                        if e.type == "spells":
+                            achados.update(e.get(chave, []))
+        return sorted(achados)
 
     def tem_ficha(self, ficha_id: str) -> bool:
         return any(f.id == ficha_id for f in self.fichas)

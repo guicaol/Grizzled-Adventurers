@@ -20,6 +20,8 @@ def subescolhas_validas(cont: Conteudo, efeitos: list[Efeito], classe: Optional[
             subescolhas_validas(cont, e["effects"], classe, rng, sub)
         elif e.type == "free_text":
             sub[e.id] = "Exemplo"
+        elif e.type == "choose_spell":
+            sub[e.id] = cont.lista_magias(e["kind"])[0]
         elif e.type == "choose_weapon":
             filtro, mn, mx = e.get("filtro", "todas"), e.get("min", 1), e.get("max", 1)
             ids = [a for a, v in cont.armas.items() if filtro == "todas" or v.tipo == filtro]

@@ -120,7 +120,7 @@ def criar_app(db_url: Optional[str] = None, iniciar_limpeza: bool = True) -> Fas
     def ver_mesa(codigo: str) -> dict[str, Any]:
         m = sv.existe(codigo)
         if not m:
-            raise HTTPException(404, {"codigo": "mesa_inexistente", "mensagem": "Mesa não encontrada (ou expirou)."})
+            raise HTTPException(404, {"codigo": "mesa_inexistente", "mensagem": "Mesa não encontrada. Confira o código. Mesas são apagadas 6 horas depois da última atividade."})
         return m
 
     @app.post("/api/mesas/{codigo}/jogadores")
@@ -138,7 +138,7 @@ def criar_app(db_url: Optional[str] = None, iniciar_limpeza: bool = True) -> Fas
     def _exige_finalizada(codigo: str) -> tuple[dict, list[dict]]:
         est, fichas = sv.para_pdf(codigo)
         if est["estado"] != "finalizada":
-            raise HTTPException(409, {"codigo": "mesa_nao_finalizada", "mensagem": "Os PDFs só ficam disponíveis depois que o mestre finaliza a mesa."})
+            raise HTTPException(409, {"codigo": "mesa_nao_finalizada", "mensagem": "Os PDFs ficam disponíveis quando o mestre finalizar a mesa."})
         return est, fichas
 
     def _pdf(dados: bytes, nome: str) -> Response:
@@ -189,7 +189,7 @@ def criar_app(db_url: Optional[str] = None, iniciar_limpeza: bool = True) -> Fas
                     if not isinstance(msg, dict):
                         raise ValueError
                 except ValueError:
-                    await socket.send_text(json.dumps({"tipo": "erro", "codigo": "formato", "mensagem": "Mensagem inválida."}))
+                    await socket.send_text(json.dumps({"tipo": "erro", "codigo": "formato", "mensagem": "Não deu para salvar a escolha. Atualize a página e tente de novo."}))
                     continue
                 try:
                     async with hub.trava(codigo):
@@ -200,7 +200,7 @@ def criar_app(db_url: Optional[str] = None, iniciar_limpeza: bool = True) -> Fas
                     continue
                 except (KeyError, TypeError, ValueError):
                     log.exception("mensagem malformada")
-                    await socket.send_text(json.dumps({"tipo": "erro", "codigo": "formato", "mensagem": "Mensagem inválida."}))
+                    await socket.send_text(json.dumps({"tipo": "erro", "codigo": "formato", "mensagem": "Não deu para salvar a escolha. Atualize a página e tente de novo."}))
                     continue
                 await hub.transmitir(codigo)
         except WebSocketDisconnect:

@@ -81,7 +81,13 @@ def _confirmadas(est: dict, jid: int, ficha_id: str) -> set[int]:
 
 def slots_necessarios(cont: Conteudo, est: dict, jid: int, ficha_id: str) -> int:
     if ficha_id == "equipamento" and "repeat_equipment" in permissoes_do_jogador(cont, est, jid):
-        return 2
+        # ficha única: o 2º pacote só existe se ainda sobrar opção que ninguém pegou
+        pegas ={e["linha_roll"] for e in est["escolhas"] if e["ficha_id"] == ficha_id and e["jogador_id"] != jid}
+        livres = [l for l in cont.ficha(ficha_id).linhas if l.roll not in pegas]
+        # ... e cada jogador que ainda não escolheu o seu primeiro pacote precisa de uma opção
+        sem_pacote = sum(1 for j in est["jogadores"] if j["id"] != jid
+                         and not any(e["jogador_id"] == j["id"] and e["ficha_id"] == ficha_id for e in est["escolhas"]))
+        return 2 if len(livres) - sem_pacote >= 2 else 1
     return 1
 
 
@@ -123,23 +129,47 @@ def verificar_transicoes(cont: Conteudo, est: dict) -> list[str]:
     return eventos
 
 
+def _ocupa_a_mao(est: dict, jid: int) -> bool:
+    """O jogador está segurando uma ficha (em uso ou já confirmada, esperando o vizinho ficar livre)?"""
+    return any(p["jogador_id"] == jid and p["situacao"] in ("em_mao", "passando") for p in est["posse"].values())
+
+
+def _avancar_esteira(cont: Conteudo, est: dict) -> list[str]:
+    """Passa as fichas UMA A UMA: cada jogador segura no máximo uma ficha, e a ficha confirmada só anda
+    quando o próximo assento está livre.  A última do assento final fecha; uma ficha nova só entra no assento 0 quando ele fica livre."""
+    eventos: list[str] = []
+    jogs = _por_assento(est)
+    n = len(jogs)
+    mexeu = True
+    while mexeu:
+        mexeu = False
+        for seat in range(n - 1, -1, -1):  # de trás para frente: libera as vagas à frente primeiro
+            jid = jogs[seat]["id"]
+            for fid, p in est["posse"].items():
+                if p["jogador_id"] != jid or p["situacao"] != "passando":
+                    continue
+                if seat + 1 >= n:
+                    est["posse"][fid] = {"jogador_id": None, "situacao": "fechada"}
+                    eventos.append(f"A ficha “{cont.ficha(fid).nome}” fechou.")
+                    mexeu = True
+                elif not _ocupa_a_mao(est, jogs[seat + 1]["id"]):
+                    est["posse"][fid] = {"jogador_id": jogs[seat + 1]["id"], "situacao": "em_mao"}
+                    mexeu = True
+                break
+        if n and not _ocupa_a_mao(est, jogs[0]["id"]):
+            nova = next((f for f in cont.fichas_mesa if est["posse"].get(f.id, {}).get("situacao") == "aguardando"), None)
+            if nova:
+                est["posse"][nova.id] = {"jogador_id": jogs[0]["id"], "situacao": "em_mao"}
+                mexeu = True
+    return eventos
+
+
 def passar_ficha(cont: Conteudo, est: dict, jid: int, ficha_id: str) -> list[str]:
     """Chamada após o OK de `jid` sobre `ficha_id` (que estava na sua mão)."""
     eventos: list[str] = []
     if est["estado"] == "esteira":
-        n = len(est["jogadores"])
-        seat = next(j["assento"] for j in est["jogadores"] if j["id"] == jid)
-        if seat + 1 < n:
-            prox = _por_assento(est)[seat + 1]
-            est["posse"][ficha_id] = {"jogador_id": prox["id"], "situacao": "em_mao"}
-        else:
-            est["posse"][ficha_id] = {"jogador_id": None, "situacao": "fechada"}
-            eventos.append(f"A ficha “{cont.ficha(ficha_id).nome}” fechou.")
-        if seat == 0:  # a próxima ficha chega ao assento 0
-            fichas = cont.fichas_mesa
-            idx = [f.id for f in fichas].index(ficha_id)
-            if idx + 1 < len(fichas):
-                est["posse"][fichas[idx + 1].id] = {"jogador_id": jid, "situacao": "em_mao"}
+        est["posse"][ficha_id] = {"jogador_id": jid, "situacao": "passando"}
+        eventos += _avancar_esteira(cont, est)
     eventos += verificar_transicoes(cont, est)
     return eventos
 
@@ -158,6 +188,8 @@ def pendencias_finalizar(cont: Conteudo, est: dict) -> list[str]:
         p = fichas[j["id"]]["pendencias_classe"]
         if p["taticas"] or p["armas_extra"] or p["pericias"]:
             motivos.append(f"{j['nome']} ainda tem escolhas de nível a fazer.")
+        if not fichas[j["id"]]["personagem_nomeado"]:
+            motivos.append(f"{j['nome']} ainda não deu nome ao personagem.")
     return motivos
 
 

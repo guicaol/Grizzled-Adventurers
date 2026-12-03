@@ -9,10 +9,10 @@ export type Conteudo = {
   atributos: { id: string; nome: string }[];
 };
 export type Dado = { id: number; tipo: "d6" | "d8"; valor: number; origem: string; gasto_em: number | null };
-export type JogadorSnap = { id: number; nome: string; assento: number; conectado: boolean; personagem: string; classe: string | null; dados: Dado[]; fila: string[]; na_mao: string | null; slots_equipamento: number };
+export type JogadorSnap = { id: number; nome: string; assento: number; conectado: boolean; personagem: string; classe: string | null; dados: Dado[]; fila: string[]; na_mao: string | null; slots_equipamento: number; personagem_nomeado: boolean };
 export type Escolha = { id: number; jogador_id: number; ficha_id: string; linha_roll: number; variante_id: string; slot: number; dado_id: number | null; alvo_jogador_id: number | null; subescolhas: Record<string, any>; confirmada: boolean; reaberta: boolean };
 export type Personagem = {
-  jogador_id: number; jogador: string; assento: number; nome_personagem: string; classe: string | null; classe_nome: string | null; nivel: number | null; xp: number;
+  jogador_id: number; jogador: string; assento: number; nome_personagem: string; personagem_nomeado: boolean; classe: string | null; classe_nome: string | null; nivel: number | null; xp: number;
   atributos: Record<string, { valor: number; mod: number }>; pv?: number; ca?: number; iniciativa?: number; sorte?: number; bba?: number;
   salv_veneno?: number; salv_sopro?: number; salv_polimorfia?: number; salv_magia?: number; salv_item_magico?: number; salv_controle_mente?: number;
   idiomas?: number; max_aliados?: number; ataque_corpo?: number; ataque_distancia?: number;

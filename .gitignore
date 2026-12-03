@@ -5,3 +5,4 @@ frontend/dist/
 backend/data/*.db*
 .pytest_cache/
 .hypothesis/
+*.log
