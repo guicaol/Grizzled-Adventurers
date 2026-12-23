@@ -23,6 +23,7 @@ export function rotuloEfeito(e: Efeito): string {
     case "free_text": case "choose_weapon": case "choose_armor": case "choose_spell": case "choose": return e.label ?? "";
     case "spells": return `Guia ${e.guia}`;
     case "equipment_package": return e.nome;
+    case "weapon": return `Arma: ${String(e.arma).replace(/^./, (c: string) => c.toUpperCase())}${e.bonus ? ` ${sinal(e.bonus)}` : ""}`;
     default: return e.type;
   }
 }

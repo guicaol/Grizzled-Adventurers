@@ -154,16 +154,12 @@ def test_pergunta_criada_pelo_mestre_e_perguntas_do_livro():
         m.exec("Ana", acao="criar_pergunta", ficha_id="juventude", texto="x")
 
 
-def test_escolha_livre_do_mestre_nao_gasta_dado():
+def test_escolha_e_livre_por_padrao_e_nao_gasta_dado():
     m = mesa(2)
     m.iniciar()
-    with erro("sem_dado"):
-        m.escolher("Ana", "juventude", 8, livre=True)
-    m.exec(None, acao="liberar_escolha", jogador_id=m.ids["Ana"], ficha_id="juventude")
-    m.jogar("Ana", "juventude", 8, livre=True)
+    m.jogar("Ana", "juventude", 8, livre=True)  # sem dado e sem liberação do mestre: vale qualquer linha
     assert all(d["gasto_em"] is None for d in m.est["dados"] if d["jogador_id"] == m.ids["Ana"])
     assert m.na_mao("Bruno") == "juventude"
-    assert all(l["usada"] for l in m.est["liberacoes"])  # a liberação vale uma vez só
 
 
 def _rivalidade_na_mao(m, nome):
@@ -302,7 +298,6 @@ def test_cinco_magos_linha_7_bloqueada_e_interface_avisa_o_mestre():
     with erro("limite_magos"):
         m.escolher("E", "primeira_aventura", 7)
     snap = montar_snapshot(m.cont, m.est, {"papel": "mestre"})
-    assert any(a.startswith("E ") and "escolha livre" in a for a in snap["avisos"])
+    assert not snap["avisos"]  # escolha livre por padrão: o mestre não precisa conceder nada
     assert {(b["roll"], b["variante_id"]) for b in snap["bloqueios"]} == {(6, "mago"), (7, "mago"), (8, "mago")}
-    m.exec(None, acao="liberar_escolha", jogador_id=m.ids["E"], ficha_id="primeira_aventura")
     m.jogar("E", "primeira_aventura", 6, "ladino", livre=True)

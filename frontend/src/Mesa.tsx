@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Conteudo, Escolha, Ficha, Snapshot } from "./types";
-import { ESTADOS, faltando, listarPericias, OUTRA, resumo } from "./util";
+import type { Conteudo, Efeito, Escolha, Ficha, Snapshot } from "./types";
+import { ESTADOS, faltando, listarPericias, OUTRA, resumo, rotuloEfeito } from "./util";
 import { FichaPersonagem } from "./FichaPersonagem";
 import { Entradas } from "./Entradas";
+import { Arte } from "./Arte";
 import { Logo } from "./Tema";
 
 type M = { enviar: (m: Record<string, unknown>) => void; erro: { mensagem: string; detalhes?: { mensagem: string }[] | null } | null; limparErro: () => void };
@@ -90,6 +91,18 @@ function NomePersonagem({ m, jogador, nomeado, atual }: { m: M; jogador: string;
     </div>);
 }
 
+/** O que a carta dá (atributos, perícias, itens…), para dar para ler a opção inteira sem abri-la. */
+export function EfeitosCarta({ l }: { l: Ficha["linhas"][number] }) {
+  // "Escolha uma perícia" passa a listar as opções: "Escolha uma perícia: Fazendeiro ou Lidar Com Animais"
+  const um = (x: Efeito) => rotuloEfeito(x).replace(/^Perícia: |^Tática: /, "");
+  const rotulo = (x: Efeito) => x.type === "choose" && Array.isArray(x.options) && x.options.length
+    ? `${x.label ?? "Escolha"}: ${x.options.map(um).join(" ou ")}` : rotuloEfeito(x);
+  const chips = (efs: Efeito[]) => efs.filter(x => x.type !== "note" && x.type !== "equipment_package").map(rotulo).filter(Boolean);
+  const lista = l.variants.map(v => ({ id: v.id, rotulo: l.variants.length > 1 ? v.rotulo : null, itens: chips(v.effects) })).filter(v => v.itens.length);
+  if (!lista.length) return null;
+  return <span className="efeitos">{lista.map(v => <span key={v.id} className="efvar">{v.rotulo && <em>{v.rotulo}</em>}{v.itens.map((t, i) => <i key={i}>{t}</i>)}</span>)}</span>;
+}
+
 function FichaMao({ e, m, c, eu, ficha }: { e: Snapshot; m: M; c: Conteudo; eu: number; ficha: Ficha }) {
   const j = e.jogadores.find(x => x.id === eu)!;
   const slots = ficha.id === "equipamento" ? j.slots_equipamento : 1;
@@ -105,13 +118,11 @@ function FichaMao({ e, m, c, eu, ficha }: { e: Snapshot; m: M; c: Conteudo; eu: 
   }, [ficha.id]);
   // a mesma lista serve para todas as escolhas: cada linha escolhida pertence a um "slot" (1º ou 2º pacote)
   const slotDe = (roll: number) => { for (let s = 0; s < slots; s++) if (rasc[s]?.roll === roll) return s; return undefined; };
-  const liberada = e.liberacoes.some(l => l.jogador_id === eu && l.ficha_id === ficha.id && !l.usada)
-    || existentes.some(x => x.slot === slot && x.dado_id === null && ficha.dado !== "nenhum");
-  const dadoLivre = (roll: number) => j.dados.find(d => d.tipo === ficha.dado && d.valor === roll && (d.gasto_em === null || existentes.some(x => x.slot === slot && x.id === d.gasto_em)));
   const bloqueio = (roll: number, vid: string) => e.bloqueios.find(b => b.ficha_id === ficha.id && b.roll === roll && b.variante_id === vid)?.motivo;
   // ficha exclusiva: opção que outro jogador já pegou não pode ser pega de novo
   const ocupada = (roll: number) => { const o = e.ocupadas[ficha.id]?.[String(roll)]; return o !== undefined && o !== eu ? o : undefined; };
-  const disponivel = (roll: number) => ficha.dado === "nenhum" ? ocupada(roll) === undefined : (liberada || !!dadoLivre(roll));
+  // a escolha é livre por padrão: só as regras do jogo bloqueiam (opção já pega em ficha exclusiva; variante bloqueada fica no detalhe)
+  const disponivel = (roll: number) => ocupada(roll) === undefined;
   const cheia = Array.from({ length: slots }, (_, s) => s).every(s => rasc[s]);
   const outros = e.jogadores.filter(x => x.id !== eu);
   // "esquerda"/"direita" seguem a ordem da mesa (sentido horário: o próximo assento fica à sua esquerda), igual ao cálculo do servidor
@@ -134,9 +145,7 @@ function FichaMao({ e, m, c, eu, ficha }: { e: Snapshot; m: M; c: Conteudo; eu: 
   const set = (s: number, id: string, v: any) => setRasc(r => ({ ...r, [s]: { ...r[s]!, sub: { ...r[s]!.sub, [id]: v } } }));
   const msgEscolha = (s: number) => {
     const r = rasc[s]; if (!r) return null;
-    const dado = ficha.dado !== "nenhum" ? j.dados.find(d => d.tipo === ficha.dado && d.valor === r.roll && (d.gasto_em === null || existentes.some(x => x.slot === s && x.id === d.gasto_em))) : undefined;
-    const usaLiberacao = ficha.dado !== "nenhum" && !dado;
-    return { acao: "escolher", ficha_id: ficha.id, slot: s, roll: r.roll, variante_id: r.variante_id, dado_id: usaLiberacao ? null : dado?.id ?? null, alvo: r.alvo, subescolhas: r.sub };
+    return { acao: "escolher", ficha_id: ficha.id, slot: s, roll: r.roll, variante_id: r.variante_id, dado_id: null, alvo: r.alvo, subescolhas: r.sub };
   };
   const completo = (s: number) => {
     const r = rasc[s]; if (!r) return false;
@@ -168,7 +177,6 @@ function FichaMao({ e, m, c, eu, ficha }: { e: Snapshot; m: M; c: Conteudo; eu: 
     <div className="cartao mao">
       <h3>{ficha.nome}</h3><p className="mini">{ficha.subtitulo}</p>
       {slots > 1 && <p className="mini">Você tem direito a {slots} escolhas desta ficha ({Array.from({ length: slots }, (_, k) => k).filter(k => rasc[k]).length}/{slots}). Clique nas opções livres para escolher{cheia ? "; para trocar, desfaça uma escolha ou clique em outra opção livre." : "."}</p>}
-      {liberada && ficha.dado !== "nenhum" && <p className="mini">O mestre liberou uma escolha livre: qualquer linha vale.</p>}
       <ul className="linhas">
         {ficha.linhas.map(l => {
           const livre = disponivel(l.roll);
@@ -181,8 +189,8 @@ function FichaMao({ e, m, c, eu, ficha }: { e: Snapshot; m: M; c: Conteudo; eu: 
           const estado = sel ? "sel" : oc !== undefined ? "pega" : livre ? "livre" : "semdado";
           return (
             <li key={l.roll} className={estado}>
-              <button className="cab" disabled={!livre && !sel} onClick={() => escolher(l.roll)}>
-                <span className="n">{l.roll}</span><span className="txt"><b>{l.title}</b><br /><small>{l.text || resumo(l.variants[0].effects)}</small></span>{estado === "livre" && <span className="selo">Disponível</span>}{sel && <span className="selo escolhida">Escolhida</span>}</button>
+              <button className="cab" data-ficha={ficha.id} data-longo={l.title.length > 40 ? "2" : l.title.length > 30 ? "1" : undefined} data-tipo={ficha.nome} data-cod={`${ficha.id.slice(0, 3).toUpperCase()}-${String(l.roll).padStart(2, "0")}`} disabled={!livre && !sel} onClick={() => escolher(l.roll)}>
+                <span className="n">{l.roll}</span><Arte ficha={ficha.id} roll={l.roll} /><span className="txt"><b>{l.title}</b><br /><small>{l.text && <span className="historia">{l.text}</span>}<EfeitosCarta l={l} /></small></span>{estado === "livre" && <span className="selo">Disponível</span>}{sel && <span className="selo escolhida">Escolhida</span>}</button>
               {oc !== undefined && <small className="mini motivo">Já escolhida por {e.jogadores.find(x => x.id === oc)?.nome}.</small>}
               {sel && <div className="detalhe">
                 {l.variants.length > 1 && l.variants.map(v => { const b = bloqueio(l.roll, v.id); return (
@@ -253,7 +261,6 @@ function Mestre({ e, m, c }: { e: Snapshot; m: M; c: Conteudo }) {
       {e.avisos?.map(a => <div key={a} className="aviso">⚠ {a}</div>)}
       <label>Jogador<select value={jid} onChange={ev => setJid(Number(ev.target.value))}>{e.jogadores.map(j => <option key={j.id} value={j.id}>{j.nome}</option>)}</select></label>
       <div className="linha"><select value={fid} onChange={ev => setFid(ev.target.value)}>{outras.map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
-        <button onClick={() => m.enviar({ acao: "liberar_escolha", jogador_id: jid, ficha_id: fid })}>Liberar escolha livre</button>
         {pedir === "reabrir"
           ? <><span>Reabrir “{outras.find(([id]) => id === fid)?.[1]}” de {e.jogadores.find(x => x.id === jid)?.nome}? Poderá refazer essa escolha.</span>
               <button className="primario" onClick={() => { m.enviar({ acao: "reabrir", jogador_id: jid, ficha_id: fid }); setPedir(null); }}>Reabrir ficha</button><button onClick={() => setPedir(null)}>Voltar</button></>

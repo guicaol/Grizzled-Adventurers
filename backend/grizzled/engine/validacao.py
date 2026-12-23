@@ -68,12 +68,9 @@ def validar_escolha(cont: Conteudo, est: dict, jid: int, esc: dict[str, Any], co
     # dado
     if ficha.dado != "nenhum":
         dado_id = esc.get("dado_id")
-        if dado_id is None:
-            lib = [l for l in est.get("liberacoes", []) if l["jogador_id"] == jid and l["ficha_id"] == ficha.id
-                   and (not l.get("usada") or l.get("escolha_id") == esc.get("id"))]
-            if not lib:
-                erros.append(_e("sem_dado", "Você não tem dado com esse valor. Escolha outra opção ou peça ao mestre para liberar uma escolha livre."))
-        else:
+        # Por padrão a escolha é LIVRE: o dado é opcional. Só as regras do jogo bloqueiam (exclusividade, limite de magos…).
+        # Se um dado for informado, ele continua sendo conferido.
+        if dado_id is not None:
             d = next((d for d in est.get("dados", []) if d["id"] == dado_id and d["jogador_id"] == jid), None)
             if d is None:
                 erros.append(_e("dado_invalido", "Esse dado não é seu."))
@@ -148,21 +145,5 @@ def validar_escolha_classe(cont: Conteudo, est: dict, jid: int, sub: dict[str, A
 
 
 def avisos_mesa(cont: Conteudo, est: dict, na_mao: dict[int, str]) -> list[str]:
-    """Avisos para o mestre: jogador sem nenhum dado livre que leve a uma opção válida (5º mago)."""
-    avisos: list[str] = []
-    nomes = {j["id"]: j["nome"] for j in est["jogadores"]}
-    for jid, fid in na_mao.items():
-        ficha = cont.ficha(fid)
-        if ficha.dado == "nenhum":
-            continue
-        if any(l["jogador_id"] == jid and l["ficha_id"] == fid and not l.get("usada") for l in est.get("liberacoes", [])):
-            continue
-        livres = [d for d in est.get("dados", []) if d["jogador_id"] == jid and d["tipo"] == ficha.dado and d.get("gasto_em") is None]
-        possivel = False
-        for d in livres:
-            l = ficha.linha(d["valor"])
-            if l and any(variante_bloqueada(cont, est, jid, fid, l.roll, v.id) is None for v in l.variants):
-                possivel = True
-        if livres and not possivel:
-            avisos.append(f"{nomes.get(jid, '?')} não tem dado livre que leve a uma opção válida em “{ficha.nome}”: conceda uma escolha livre.")
-    return avisos
+    """Avisos para o mestre.  Com a escolha livre por padrão não há mais jogador "sem dado válido" (antes: 5º mago); fica vazio."""
+    return []
