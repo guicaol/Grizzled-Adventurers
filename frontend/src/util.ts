@@ -81,8 +81,11 @@ export function armasFiltradas(c: Conteudo, filtro: string) {
   return Object.entries(c.armas).filter(([, a]) => filtro === "todas" || a.tipo === filtro);
 }
 
+/** Prefixo do app ("" em dev, "/grizzled" em produção). */
+export const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 export function baixar(url: string, token: string, nome: string, onErro: (m: string) => void) {
-  fetch(url, { headers: { "X-Token": token } }).then(async r => {
+  fetch(base + url, { headers: { "X-Token": token } }).then(async r => {
     if (!r.ok) { const j = await r.json().catch(() => ({})); onErro(j?.detail?.mensagem ?? j?.mensagem ?? "Não foi possível baixar o arquivo."); return; }
     const disp = r.headers.get("content-disposition") ?? "";
     const m = /filename="([^"]+)"/.exec(disp);

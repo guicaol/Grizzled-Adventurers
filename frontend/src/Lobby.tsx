@@ -1,3 +1,4 @@
+import { base } from "./util";
 import { useState } from "react";
 import type { Snapshot } from "./types";
 import { Logo } from "./Tema";
@@ -11,7 +12,7 @@ export function Lobby({ e, m }: { e: Snapshot; m: M; token: string }) {
   const [d8, setD8] = useState(["", "", ""]), [d6, setD6] = useState(["", "", ""]);
   const pronto = (j: { dados: unknown[] }) => j.dados.length === 6;
   const todos = e.jogadores.length >= 2 && e.jogadores.length <= 6 && e.jogadores.every(pronto);
-  const link = `${location.origin}/m/${e.mesa.codigo}`;
+  const link = `${location.origin}${base}/m/${e.mesa.codigo}`;
   const nums = (a: string[]) => a.map(x => parseInt(x, 10));
   const [editando, setEditando] = useState(false);
   const valores = (t: string) => { const v = (eu?.dados ?? []).filter(d => d.tipo === t).map(d => String(d.valor)); return [0, 1, 2].map(k => v[k] ?? ""); };

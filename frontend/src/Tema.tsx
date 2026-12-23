@@ -1,3 +1,4 @@
+import { base } from "./util";
 import { useEffect, useState } from "react";
 
 type Tema = "claro" | "escuro";
@@ -22,7 +23,7 @@ export function BotaoTema() {
 export function Logo({ grande }: { grande?: boolean }) {
   const cls = grande ? "grande" : "pequena";
   return <>
-    <img className={`logo claro ${cls}`} src="/logo-claro.png" alt="Grizzled Adventurers" />
-    <img className={`logo escuro ${cls}`} src="/logo-escuro.png" alt="" aria-hidden="true" />
+    <img className={`logo claro ${cls}`} src={`${base}/logo-claro.png`} alt="Grizzled Adventurers" />
+    <img className={`logo escuro ${cls}`} src={`${base}/logo-escuro.png`} alt="" aria-hidden="true" />
   </>;
 }

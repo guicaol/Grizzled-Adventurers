@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Erro, Snapshot } from "./types";
+import { base } from "./util";
 
 export function useMesa(codigo: string, token: string) {
   const [estado, setEstado] = useState<Snapshot | null>(null);
@@ -12,7 +13,7 @@ export function useMesa(codigo: string, token: string) {
     let vivo = true, tentativa = 0, timer: number | undefined;
     const conectar = () => {
       const proto = location.protocol === "https:" ? "wss" : "ws";
-      const s = new WebSocket(`${proto}://${location.host}/ws/${codigo}?token=${encodeURIComponent(token)}`);
+      const s = new WebSocket(`${proto}://${location.host}${base}/ws/${codigo}?token=${encodeURIComponent(token)}`);
       ws.current = s;
       s.onopen = () => { tentativa = 0; setOnline(true); };
       s.onmessage = ev => {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Conteudo } from "./types";
-import { guardar, lembrar, type Credencial } from "./util";
+import { base, guardar, lembrar, type Credencial } from "./util";
 import { useMesa } from "./useMesa";
 import { Lobby } from "./Lobby";
 import { Mesa } from "./Mesa";
@@ -8,12 +8,12 @@ import { Final } from "./Final";
 import { BotaoTema, Logo } from "./Tema";
 
 const rota = () => {
-  const m = /^\/m\/([A-Za-z0-9]+)(\/mestre)?/.exec(location.pathname);
+  const m = /^\/m\/([A-Za-z0-9]+)(\/mestre)?/.exec(location.pathname.slice(base.length));
   return m ? { codigo: m[1].toUpperCase(), mestre: !!m[2] } : null;
 };
 
 async function api(url: string, corpo?: object) {
-  const r = await fetch(url, { method: corpo ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: corpo ? JSON.stringify(corpo) : undefined });
+  const r = await fetch(base + url, { method: corpo ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: corpo ? JSON.stringify(corpo) : undefined });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j?.detail?.mensagem ?? "Algo deu errado do nosso lado. Tente de novo em instantes.");
   return j;
@@ -27,7 +27,7 @@ function Interno() {
   const [errC, setErrC] = useState("");
   useEffect(() => { api("/api/conteudo").then(setC).catch(e => setErrC(e.message)); }, []);
   useEffect(() => { const f = () => setR(rota()); window.addEventListener("popstate", f); return () => window.removeEventListener("popstate", f); }, []);
-  const ir = (p: string) => { history.pushState(null, "", p); setR(rota()); };
+  const ir = (p: string) => { history.pushState(null, "", base + p); setR(rota()); };
   if (errC) return <main className="centro"><p className="erro">{errC}</p></main>;
   if (!c) return <main className="centro"><p>Carregando…</p></main>;
   if (!r) return <Inicio ir={ir} />;
