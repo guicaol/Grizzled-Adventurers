@@ -83,7 +83,7 @@ export function armasFiltradas(c: Conteudo, filtro: string) {
 
 export function baixar(url: string, token: string, nome: string, onErro: (m: string) => void) {
   fetch(url, { headers: { "X-Token": token } }).then(async r => {
-    if (!r.ok) { const j = await r.json().catch(() => ({})); onErro(j?.detail?.mensagem ?? j?.mensagem ?? "Não foi possível baixar o PDF."); return; }
+    if (!r.ok) { const j = await r.json().catch(() => ({})); onErro(j?.detail?.mensagem ?? j?.mensagem ?? "Não foi possível baixar o arquivo."); return; }
     const disp = r.headers.get("content-disposition") ?? "";
     const m = /filename="([^"]+)"/.exec(disp);
     const blob = await r.blob();

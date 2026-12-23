@@ -14,6 +14,7 @@ from pydantic import BaseModel
 
 from . import config
 from .engine.esteira import ErroRegra
+from .foundry import gerar_json, gerar_zip
 from .pdfgen import gerar_pdf, nome_arquivo
 from .servico import Servico
 
@@ -163,6 +164,28 @@ def criar_app(db_url: Optional[str] = None, iniciar_limpeza: bool = True) -> Fas
             raise HTTPException(403, {"codigo": "so_mestre", "mensagem": "Só o mestre baixa todas as fichas."})
         _, fichas = _exige_finalizada(codigo)
         return _pdf(gerar_pdf(fichas, f"Mesa {codigo.upper()}"), f"mesa-{codigo.upper()}.pdf")
+
+    @app.get("/api/mesas/{codigo}/foundry/{jogador_id}")
+    def foundry_jogador(codigo: str, jogador_id: int, token: Optional[str] = Query(None), x_token: Optional[str] = Header(None)) -> Response:
+        ator = _ator_http(codigo, token, x_token)
+        if ator["papel"] != "mestre" and ator["jogador_id"] != jogador_id:
+            raise HTTPException(403, {"codigo": "so_dono", "mensagem": "Só o dono da ficha ou o mestre baixa este arquivo."})
+        _, fichas = _exige_finalizada(codigo)
+        f = next((f for f in fichas if f["jogador_id"] == jogador_id), None)
+        if f is None:
+            raise HTTPException(404, {"codigo": "jogador_inexistente", "mensagem": "Jogador não encontrado."})
+        nome = nome_arquivo(f["nome_personagem"])
+        return Response(gerar_json(f), media_type="application/json",
+                        headers={"Content-Disposition": f'attachment; filename="fvtt-Actor-{nome}.json"', "Cache-Control": "no-store"})
+
+    @app.get("/api/mesas/{codigo}/foundry")
+    def foundry_mesa(codigo: str, token: Optional[str] = Query(None), x_token: Optional[str] = Header(None)) -> Response:
+        ator = _ator_http(codigo, token, x_token)
+        if ator["papel"] != "mestre":
+            raise HTTPException(403, {"codigo": "so_mestre", "mensagem": "Só o mestre baixa todas as fichas."})
+        _, fichas = _exige_finalizada(codigo)
+        return Response(gerar_zip(fichas, nome_arquivo), media_type="application/zip",
+                        headers={"Content-Disposition": f'attachment; filename="foundry-mesa-{codigo.upper()}.zip"', "Cache-Control": "no-store"})
 
     # ------------------------------------------------------------- WebSocket
     @app.websocket("/ws/{codigo}")
